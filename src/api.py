@@ -1,11 +1,14 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from pathlib import Path
 import tempfile
 import shutil
 import time
+import json
+import asyncio
+import threading
 from typing import Dict, Any, List, Optional
 
 from src.data_engine import DataEngine
@@ -15,9 +18,9 @@ from src.logger import get_logger
 logger = get_logger("api")
 
 app = FastAPI(
-    title="Autonomous Data Analyst Agent API (v2.1)",
-    description="Enterprise-grade REST API with multi-table DuckDB storage, auto-schema JOIN detection, read-only SQL guardrails, and self-healing AI analytics.",
-    version="2.1.0",
+    title="Autonomous Data Analyst Agent API (v2.3)",
+    description="Enterprise-grade REST API with multi-table DuckDB storage, auto-schema JOIN detection, eval benchmarking, and live SSE streaming.",
+    version="2.3.0",
 )
 
 app.add_middleware(
@@ -75,6 +78,10 @@ def _ingest_uploaded_file(file: UploadFile) -> Dict[str, Any]:
     return {"table_name": safe_table, "profile": profile}
 
 
+def _sse_event(event: str, data: Dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
 # --- Endpoints ---
 @app.get("/", include_in_schema=False)
 def serve_frontend():
@@ -89,7 +96,7 @@ def health_check():
     """Production health check endpoint."""
     return {
         "status": "healthy",
-        "version": "2.1.0",
+        "version": "2.3.0",
         "loaded_tables": engine.tables,
         "relationships_count": len(engine.detect_relationships()),
     }
@@ -243,6 +250,82 @@ def run_analysis(payload: AnalyzeRequest):
             extra={"extra_data": {"event": "analyze_error", "table_name": payload.table_name, "error": str(e)}},
         )
         raise HTTPException(status_code=500, detail=f"Agent execution failed: {str(e)}")
+
+
+@app.post("/analyze/stream", tags=["AI Agent"])
+async def run_analysis_stream(payload: AnalyzeRequest):
+    """Streams live Server-Sent Events (SSE) for agent progress, tool trace, and final answer."""
+    if payload.table_name not in engine.tables:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Table '{payload.table_name}' not found. Upload it first via /upload.",
+        )
+
+    if CHART_PATH.exists():
+        CHART_PATH.unlink()
+
+    async def event_generator():
+        start_time = time.perf_counter()
+        result_holder: Dict[str, Any] = {}
+        error_holder: Dict[str, str] = {}
+
+        def _worker():
+            try:
+                agent = DataAnalystAgent(
+                    engine=engine,
+                    active_table=payload.table_name,
+                    max_turns=payload.max_turns,
+                )
+                result_holder["data"] = agent.run(payload.question)
+            except Exception as exc:
+                error_holder["error"] = str(exc)
+
+        yield _sse_event(
+            "status",
+            {
+                "stage": "started",
+                "message": f"Analyzing '{payload.table_name}' with {len(engine.tables)} loaded table(s)...",
+            },
+        )
+
+        thread = threading.Thread(target=_worker, daemon=True)
+        thread.start()
+
+        tick = 0
+        while thread.is_alive():
+            await asyncio.sleep(1.5)
+            tick += 1
+            elapsed = round(time.perf_counter() - start_time, 1)
+            yield _sse_event(
+                "heartbeat",
+                {"elapsed_sec": elapsed, "message": "Agent running SQL / Python loop..."},
+            )
+
+        thread.join()
+
+        if "error" in error_holder:
+            yield _sse_event("error", {"message": error_holder["error"]})
+            return
+
+        result = result_holder["data"]
+        for step_idx, step in enumerate(result.get("trace", []), start=1):
+            yield _sse_event("trace_step", {"step": step_idx, "data": step})
+
+        chart_exists = CHART_PATH.exists()
+        elapsed = round(time.perf_counter() - start_time, 2)
+        yield _sse_event(
+            "complete",
+            {
+                "table_name": payload.table_name,
+                "answer": result["answer"],
+                "turns_used": result["turns_used"],
+                "latency_sec": elapsed,
+                "chart_available": chart_exists,
+                "chart_url": "/chart/latest" if chart_exists else None,
+            },
+        )
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")
 
 
 @app.get("/chart/latest", tags=["Visualization"])
