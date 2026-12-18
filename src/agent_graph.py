@@ -14,7 +14,8 @@ load_dotenv()
 class DataAnalystAgent:
     """
     Production-style autonomous Data Analyst Agent with:
-    - Privacy-safe schema-only prompting (NO raw rows sent to LLM)
+    - Privacy-safe multi-table schema-only prompting (NO raw rows sent to LLM)
+    - Auto-detected JOIN relationships across all loaded DuckDB tables
     - Read-only SQL & sandboxed Python tool calling
     - Self-healing retry loop (bounded turns)
     - Full observable reasoning trace
@@ -38,25 +39,33 @@ class DataAnalystAgent:
             raise ValueError("GEMINI_API_KEY not found in .env file.")
         self.client = genai.Client(api_key=api_key)
 
-    def _build_system_prompt(self, profile: Dict[str, Any]) -> str:
+    def _build_system_prompt(self, multi_context: Dict[str, Any]) -> str:
         return f"""You are a senior Autonomous Data Analyst Agent.
 Your job is to answer the user's business question accurately using ONLY the tools provided.
 
 PRIVACY & SAFETY RULES:
-- You ONLY see the schema/metadata profile below (no raw customer rows).
+- You ONLY see the schema/metadata profiles below (no raw customer rows).
 - Never make up numbers. Always compute them using `run_sql_query` or `run_python_analysis`.
+- Use ONLY DuckDB SQL queries starting with `SELECT` or `WITH` in `run_sql_query`. Do NOT run `SHOW TABLES` or query `information_schema` — ALL loaded tables and their columns are already listed below!
+- For multi-table questions, JOIN the exact table names and column names provided below.
 - For charts/visualizations, use `run_python_analysis` with Plotly (`px`/`go`) and save the chart to `OUTPUT_DIR / 'latest_chart.html'`.
 - If a tool returns an error, inspect the error message, fix your SQL or Python code, and retry.
 - After gathering the facts, present a clear, concise executive summary with key numbers and actionable recommendations.
 
-DATASET PROFILE (DuckDB table: `{self.active_table}`):
-{json.dumps(profile, indent=2)}
+PRIMARY TABLE: `{self.active_table}`
+ALL LOADED TABLES: {json.dumps(multi_context.get("tables", []))}
+
+AUTO-DETECTED JOIN RELATIONSHIPS:
+{json.dumps(multi_context.get("relationships", []), indent=2)}
+
+ALL TABLE SCHEMAS (Privacy-Safe Metadata):
+{json.dumps(multi_context.get("profiles", {}), indent=2)}
 """
 
     def _tool_declarations(self) -> List[types.Tool]:
         run_sql = types.FunctionDeclaration(
             name="run_sql_query",
-            description="Execute a read-only SELECT/WITH SQL query against the DuckDB table.",
+            description="Execute a read-only SELECT/WITH SQL query against any loaded DuckDB table.",
             parameters=types.Schema(
                 type=types.Type.OBJECT,
                 properties={
@@ -73,7 +82,7 @@ DATASET PROFILE (DuckDB table: `{self.active_table}`):
             name="run_python_analysis",
             description=(
                 "Run Python (pandas, numpy, scipy.stats, plotly) in an isolated subprocess. "
-                "The dataset is pre-loaded as `df` and `OUTPUT_DIR` is a Path to save charts "
+                "The primary dataset is pre-loaded as `df` and `OUTPUT_DIR` is a Path to save charts "
                 "(e.g. `fig.write_html(OUTPUT_DIR / 'latest_chart.html')`). "
                 "Print any findings you need to stdout."
             ),
@@ -93,8 +102,8 @@ DATASET PROFILE (DuckDB table: `{self.active_table}`):
 
     def run(self, user_question: str) -> Dict[str, Any]:
         """Runs the agent loop and returns the final answer + observable trace."""
-        profile = self.engine.generate_privacy_safe_profile(self.active_table)
-        system_prompt = self._build_system_prompt(profile)
+        multi_context = self.engine.get_multi_table_context()
+        system_prompt = self._build_system_prompt(multi_context)
         tools = self._tool_declarations()
 
         contents: List[types.Content] = [
@@ -116,7 +125,6 @@ DATASET PROFILE (DuckDB table: `{self.active_table}`):
             candidate_content = response.candidates[0].content
             contents.append(candidate_content)
 
-            # Check if the model requested any tool calls
             function_calls = [
                 part.function_call
                 for part in candidate_content.parts
@@ -131,7 +139,6 @@ DATASET PROFILE (DuckDB table: `{self.active_table}`):
                     "turns_used": turn,
                 }
 
-            # Execute each requested tool call and feed results back
             tool_response_parts = []
             for fc in function_calls:
                 name = fc.name
@@ -166,29 +173,3 @@ DATASET PROFILE (DuckDB table: `{self.active_table}`):
             "trace": trace,
             "turns_used": self.max_turns,
         }
-
-
-if __name__ == "__main__":
-    import tempfile
-    import pandas as pd
-
-    engine = DataEngine()
-    sample = pd.DataFrame({
-        "region": ["Chennai", "Bangalore", "Chennai", "Madurai", "Bangalore"],
-        "sales": [1200.5, 850.0, 2300.0, 950.0, 1100.0],
-        "status": ["Completed", "Completed", "Cancelled", "Completed", "Completed"],
-    })
-    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
-        sample.to_csv(f.name, index=False)
-        engine.load_file(f.name, "sales_orders")
-
-    agent = DataAnalystAgent(engine, active_table="sales_orders")
-    result = agent.run(
-        "Which region has the highest total sales and how much revenue is lost due to Cancelled orders? "
-        "Also generate a bar chart comparing total sales by region."
-    )
-
-    print("\n=== FINAL ANSWER ===")
-    print(result["answer"])
-    print(f"\n=== TURNS USED: {result['turns_used']} ===")
-    print(f"=== STEPS LOGGED: {len(result['trace'])} ===")

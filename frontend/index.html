@@ -179,13 +179,13 @@
     <!-- Left: Upload & Privacy Profile -->
     <section class="panel">
       <h2>1. Data Ingestion & Privacy</h2>
-      <label for="fileInput">Upload CSV, Excel, or Parquet</label>
-      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.parquet" />
-      <button id="uploadBtn" onclick="uploadFile()">Upload to DuckDB</button>
+      <label for="fileInput">Upload CSV, Excel, or Parquet (select multiple files at once)</label>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.parquet" multiple />
+      <button id="uploadBtn" onclick="uploadFiles()">Upload to DuckDB</button>
       <div id="uploadStatus" class="status">No dataset loaded yet.</div>
 
       <h2>Schema-Only Profile</h2>
-      <label>Metadata sent to LLM (no raw rows):</label>
+      <label>Metadata & detected JOIN relationships:</label>
       <pre id="profileJson">{}</pre>
     </section>
 
@@ -196,7 +196,7 @@
         id="questionInput"
         placeholder="Example: Give me a summary of products by category with average price and generate a bar chart."
       ></textarea>
-      <button id="analyzeBtn" onclick="runAnalysis()">Run Autonomous Analysis</button>
+      <button id="analyzeBtn" onclick="runAnalysisStream()">Run Live Streaming Analysis</button>
       <div id="analyzeStatus" class="status">Upload a dataset to begin.</div>
 
       <h2>Executive Summary</h2>
@@ -224,7 +224,8 @@
       try {
         const res = await fetch(`${API_BASE}/health`);
         if (res.ok) {
-          el.textContent = "● FastAPI Online";
+          const data = await res.json();
+          el.textContent = `● FastAPI Online (v${data.version || "2.3"})`;
         } else {
           el.textContent = "● API Error";
         }
@@ -234,34 +235,50 @@
       }
     }
 
-    async function uploadFile() {
+    async function uploadFiles() {
       const fileInput = document.getElementById("fileInput");
       const status = document.getElementById("uploadStatus");
       const profileJson = document.getElementById("profileJson");
       if (!fileInput.files.length) {
         status.className = "status err";
-        status.textContent = "Please choose a file first.";
+        status.textContent = "Please choose at least one file first.";
         return;
       }
 
       const formData = new FormData();
-      formData.append("file", fileInput.files[0]);
+      const isMultiple = fileInput.files.length > 1;
+      if (isMultiple) {
+        for (const f of fileInput.files) formData.append("files", f);
+      } else {
+        formData.append("file", fileInput.files[0]);
+      }
 
       status.className = "status";
-      status.textContent = "Uploading & profiling in DuckDB...";
+      status.textContent = `Uploading ${fileInput.files.length} file(s) & profiling in DuckDB...`;
 
       try {
-        const res = await fetch(`${API_BASE}/upload`, {
+        const endpoint = isMultiple ? "/upload-multiple" : "/upload";
+        const res = await fetch(`${API_BASE}${endpoint}`, {
           method: "POST",
           body: formData,
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Upload failed");
 
-        activeTable = data.table_name;
-        status.className = "status ok";
-        status.textContent = `Loaded table: ${activeTable}`;
-        profileJson.textContent = JSON.stringify(data.privacy_safe_profile, null, 2);
+        if (isMultiple) {
+          activeTable = data.loaded_tables[0];
+          status.className = "status ok";
+          status.textContent = `Loaded ${data.loaded_tables.length} tables (${data.relationships.length} JOINs detected)`;
+          profileJson.textContent = JSON.stringify({
+            loaded_tables: data.loaded_tables,
+            relationships: data.relationships,
+          }, null, 2);
+        } else {
+          activeTable = data.table_name;
+          status.className = "status ok";
+          status.textContent = `Loaded table: ${activeTable}`;
+          profileJson.textContent = JSON.stringify(data.privacy_safe_profile, null, 2);
+        }
         document.getElementById("analyzeStatus").textContent = `Ready to query ${activeTable}.`;
       } catch (err) {
         status.className = "status err";
@@ -269,7 +286,7 @@
       }
     }
 
-    async function runAnalysis() {
+    async function runAnalysisStream() {
       const question = document.getElementById("questionInput").value.trim();
       const status = document.getElementById("analyzeStatus");
       const answerBox = document.getElementById("answerBox");
@@ -291,12 +308,14 @@
 
       btn.disabled = true;
       status.className = "status";
-      status.textContent = "Agent is planning, querying DuckDB, and analyzing...";
+      status.textContent = "Connecting to live stream...";
       answerBox.textContent = "Working on it...";
       chartSection.style.display = "none";
+      traceContainer.innerHTML = "";
+      let traceCount = 0;
 
       try {
-        const res = await fetch(`${API_BASE}/analyze`, {
+        const res = await fetch(`${API_BASE}/analyze/stream`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -305,33 +324,65 @@
             max_turns: 6,
           }),
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Analysis failed");
-
-        status.className = "status ok";
-        status.textContent = `Done in ${data.turns_used} turns (${data.trace.length} tool calls).`;
-        answerBox.textContent = data.answer;
-
-        if (data.chart_available && data.chart_url) {
-          chartFrame.src = `${API_BASE}${data.chart_url}?t=${Date.now()}`;
-          chartSection.style.display = "block";
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || `HTTP ${res.status}`);
         }
 
-        traceContainer.innerHTML = "";
-        data.trace.forEach((step, idx) => {
-          const card = document.createElement("div");
-          card.className = "trace-card";
-          const ok = step.status === "success";
-          const inputCode = step.tool === "run_sql_query" ? step.input.query : step.input.code;
-          card.innerHTML = `
-            <div class="trace-head">
-              <span>Step ${idx + 1} · Turn ${step.turn} · ${step.tool}</span>
-              <span class="${ok ? "badge-ok" : "badge-err"}">${ok ? "SUCCESS" : "ERROR"}</span>
-            </div>
-            <pre>${escapeHtml(inputCode || "")}</pre>
-          `;
-          traceContainer.appendChild(card);
-        });
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const events = buffer.split("\n\n");
+          buffer = events.pop() || "";
+
+          for (const rawEvent of events) {
+            let eventType = "message";
+            let dataLine = "";
+            for (const line of rawEvent.split("\n")) {
+              if (line.startsWith("event:")) eventType = line.slice(6).trim();
+              if (line.startsWith("data:")) dataLine += line.slice(5).trim();
+            }
+            if (!dataLine) continue;
+            const payload = JSON.parse(dataLine);
+
+            if (eventType === "status") {
+              status.textContent = payload.message;
+            } else if (eventType === "heartbeat") {
+              status.textContent = `⏱ ${payload.elapsed_sec}s — ${payload.message}`;
+            } else if (eventType === "trace_step") {
+              traceCount++;
+              const step = payload.data;
+              const ok = step.status === "success";
+              const inputCode = step.tool === "run_sql_query" ? step.input.query : step.input.code;
+              const card = document.createElement("div");
+              card.className = "trace-card";
+              card.innerHTML = `
+                <div class="trace-head">
+                  <span>Step ${payload.step} · Turn ${step.turn} · ${step.tool}</span>
+                  <span class="${ok ? "badge-ok" : "badge-err"}">${ok ? "SUCCESS" : "ERROR"}</span>
+                </div>
+                <pre>${escapeHtml(inputCode || "")}</pre>
+              `;
+              traceContainer.appendChild(card);
+            } else if (eventType === "complete") {
+              status.className = "status ok";
+              status.textContent = `Done in ${payload.turns_used} turns (${payload.latency_sec}s, ${traceCount} tool calls).`;
+              answerBox.textContent = payload.answer;
+              if (payload.chart_available && payload.chart_url) {
+                chartFrame.src = `${API_BASE}${payload.chart_url}?t=${Date.now()}`;
+                chartSection.style.display = "block";
+              }
+            } else if (eventType === "error") {
+              throw new Error(payload.message || "Streaming error");
+            }
+          }
+        }
       } catch (err) {
         status.className = "status err";
         status.textContent = err.message;
@@ -342,7 +393,7 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
     checkHealth();
