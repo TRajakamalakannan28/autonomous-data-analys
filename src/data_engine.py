@@ -19,7 +19,7 @@ class DataEngine:
         return clean
 
     def load_file(self, file_path: str, table_name: str = None) -> str:
-        """Loads a CSV, Excel, or Parquet file into DuckDB and registers the table."""
+        """Loads a CSV, Excel, or Parquet file into DuckDB using an isolated cursor."""
         path = Path(file_path)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {file_path}")
@@ -37,10 +37,14 @@ class DataEngine:
         else:
             raise ValueError(f"Unsupported file format: {suffix}")
 
-        # Register and persist inside DuckDB
-        self.conn.register("_tmp_df", df)
-        self.conn.execute(f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM _tmp_df")
-        self.conn.unregister("_tmp_df")
+        # Isolated cursor prevents DuckDB "Resource In Use Error"
+        cur = self.conn.cursor()
+        try:
+            cur.register("_tmp_df", df)
+            cur.execute(f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM _tmp_df")
+            cur.unregister("_tmp_df")
+        finally:
+            cur.close()
 
         if safe_table not in self.tables:
             self.tables.append(safe_table)
@@ -52,45 +56,49 @@ class DataEngine:
         if table_name not in self.tables:
             raise ValueError(f"Table '{table_name}' is not loaded.")
 
-        total_rows = self.conn.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
-        cols_info = self.conn.execute(f"DESCRIBE {table_name}").fetchall()
+        cur = self.conn.cursor()
+        try:
+            total_rows = cur.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+            cols_info = cur.execute(f"DESCRIBE {table_name}").fetchall()
 
-        columns_profile = []
-        for col_name, col_type, *_ in cols_info:
-            null_count = self.conn.execute(
-                f'SELECT COUNT(*) FROM {table_name} WHERE "{col_name}" IS NULL'
-            ).fetchone()[0]
-            null_pct = round((null_count / total_rows) * 100, 2) if total_rows > 0 else 0.0
+            columns_profile = []
+            for col_name, col_type, *_ in cols_info:
+                null_count = cur.execute(
+                    f'SELECT COUNT(*) FROM {table_name} WHERE "{col_name}" IS NULL'
+                ).fetchone()[0]
+                null_pct = round((null_count / total_rows) * 100, 2) if total_rows > 0 else 0.0
 
-            distinct_count = self.conn.execute(
-                f'SELECT COUNT(DISTINCT "{col_name}") FROM {table_name}'
-            ).fetchone()[0]
+                distinct_count = cur.execute(
+                    f'SELECT COUNT(DISTINCT "{col_name}") FROM {table_name}'
+                ).fetchone()[0]
 
-            col_meta: Dict[str, Any] = {
-                "column": col_name,
-                "dtype": col_type,
-                "null_count": null_count,
-                "null_pct": null_pct,
-                "distinct_count": distinct_count,
-            }
+                col_meta: Dict[str, Any] = {
+                    "column": col_name,
+                    "dtype": col_type,
+                    "null_count": null_count,
+                    "null_pct": null_pct,
+                    "distinct_count": distinct_count,
+                }
 
-            # Low-cardinality categorical preview (safe aggregate labels only)
-            if any(t in col_type.upper() for t in ("VARCHAR", "TEXT", "STRING", "CHAR")) and 0 < distinct_count <= 15:
-                vals = self.conn.execute(
-                    f'SELECT DISTINCT "{col_name}" FROM {table_name} WHERE "{col_name}" IS NOT NULL LIMIT 15'
-                ).fetchall()
-                col_meta["sample_categories"] = [v[0] for v in vals]
+                # Low-cardinality categorical preview
+                if any(t in col_type.upper() for t in ("VARCHAR", "TEXT", "STRING", "CHAR")) and 0 < distinct_count <= 15:
+                    vals = cur.execute(
+                        f'SELECT DISTINCT "{col_name}" FROM {table_name} WHERE "{col_name}" IS NOT NULL LIMIT 15'
+                    ).fetchall()
+                    col_meta["sample_categories"] = [v[0] for v in vals]
 
-            # Numeric summary stats
-            if any(t in col_type.upper() for t in ("INT", "DOUBLE", "FLOAT", "DECIMAL", "BIGINT")):
-                stats = self.conn.execute(
-                    f'SELECT MIN("{col_name}"), MAX("{col_name}"), AVG("{col_name}") FROM {table_name}'
-                ).fetchone()
-                col_meta["min"] = stats[0]
-                col_meta["max"] = stats[1]
-                col_meta["mean"] = round(stats[2], 2) if stats[2] is not None else None
+                # Numeric summary stats
+                if any(t in col_type.upper() for t in ("INT", "DOUBLE", "FLOAT", "DECIMAL", "BIGINT")):
+                    stats = cur.execute(
+                        f'SELECT MIN("{col_name}"), MAX("{col_name}"), AVG("{col_name}") FROM {table_name}'
+                    ).fetchone()
+                    col_meta["min"] = stats[0]
+                    col_meta["max"] = stats[1]
+                    col_meta["mean"] = round(stats[2], 2) if stats[2] is not None else None
 
-            columns_profile.append(col_meta)
+                columns_profile.append(col_meta)
+        finally:
+            cur.close()
 
         return {
             "table_name": table_name,
@@ -107,11 +115,15 @@ class DataEngine:
         relationships = []
         table_schemas: Dict[str, Dict[str, tuple]] = {}
 
-        for table in self.tables:
-            cols_info = self.conn.execute(f"DESCRIBE {table}").fetchall()
-            table_schemas[table] = {
-                row[0].lower(): (row[0], row[1]) for row in cols_info
-            }
+        cur = self.conn.cursor()
+        try:
+            for table in self.tables:
+                cols_info = cur.execute(f"DESCRIBE {table}").fetchall()
+                table_schemas[table] = {
+                    row[0].lower(): (row[0], row[1]) for row in cols_info
+                }
+        finally:
+            cur.close()
 
         table_list = list(table_schemas.keys())
         for i in range(len(table_list)):
@@ -142,7 +154,7 @@ class DataEngine:
         }
 
     def execute_read_only_query(self, query: str) -> pd.DataFrame:
-        """Executes strictly read-only SQL queries (SELECT / WITH)."""
+        """Executes strictly read-only SQL queries (SELECT / WITH) using an isolated cursor."""
         cleaned = query.strip().lstrip(";").strip()
         upper_q = cleaned.upper()
 
@@ -154,4 +166,8 @@ class DataEngine:
             if word in upper_q:
                 raise ValueError(f"Security Error: Blocked keyword '{word.strip()}' detected.")
 
-        return self.conn.execute(cleaned).df()
+        cur = self.conn.cursor()
+        try:
+            return cur.execute(cleaned).df()
+        finally:
+            cur.close()
