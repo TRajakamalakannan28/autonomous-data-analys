@@ -1,8 +1,9 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from pathlib import Path
+import os
 import tempfile
 import shutil
 import time
@@ -14,13 +15,14 @@ from typing import Dict, Any, List, Optional
 from src.data_engine import DataEngine
 from src.agent_graph import DataAnalystAgent
 from src.logger import get_logger
+from src.metrics import metrics_tracker
 
 logger = get_logger("api")
 
 app = FastAPI(
-    title="Autonomous Data Analyst Agent API (v2.3)",
-    description="Enterprise-grade REST API with multi-table DuckDB storage, auto-schema JOIN detection, eval benchmarking, and live SSE streaming.",
-    version="2.3.0",
+    title="Autonomous Data Analyst Agent API (v3.1)",
+    description="Enterprise-grade REST API with multi-table DuckDB storage, auto-schema JOIN detection, live SSE streaming, and /metrics observability.",
+    version="3.1.0",
 )
 
 app.add_middleware(
@@ -36,6 +38,13 @@ profiles: Dict[str, Dict[str, Any]] = {}
 CHART_PATH = Path("outputs/latest_chart.html")
 FRONTEND_PATH = Path("frontend/index.html")
 ALLOWED_EXT = {".csv", ".xlsx", ".xls", ".parquet"}
+API_KEY = os.getenv("APP_API_KEY", "").strip()
+
+
+# --- Auth Dependency (Optional: enforces X-API-Key only if APP_API_KEY is set in .env) ---
+def verify_api_key(x_api_key: Optional[str] = Header(default=None)):
+    if API_KEY and x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key header.")
 
 
 # --- Pydantic Schemas ---
@@ -54,7 +63,7 @@ class AnalyzeResponse(BaseModel):
     chart_url: Optional[str] = None
 
 
-# --- Helper ---
+# --- Helpers ---
 def _ingest_uploaded_file(file: UploadFile) -> Dict[str, Any]:
     suffix = Path(file.filename).suffix.lower()
     if suffix not in ALLOWED_EXT:
@@ -96,13 +105,19 @@ def health_check():
     """Production health check endpoint."""
     return {
         "status": "healthy",
-        "version": "2.3.0",
+        "version": "3.1.0",
         "loaded_tables": engine.tables,
         "relationships_count": len(engine.detect_relationships()),
     }
 
 
-@app.post("/upload", tags=["Data Ingestion"])
+@app.get("/metrics", tags=["System"])
+def get_metrics():
+    """Returns live API request counts, average latency, token usage, and estimated cost."""
+    return metrics_tracker.snapshot()
+
+
+@app.post("/upload", tags=["Data Ingestion"], dependencies=[Depends(verify_api_key)])
 async def upload_dataset(file: UploadFile = File(...)):
     """Uploads a single CSV, Excel, or Parquet file into DuckDB and returns its profile + relationships."""
     start_time = time.perf_counter()
@@ -140,7 +155,7 @@ async def upload_dataset(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=f"Failed to load dataset: {str(e)}")
 
 
-@app.post("/upload-multiple", tags=["Data Ingestion"])
+@app.post("/upload-multiple", tags=["Data Ingestion"], dependencies=[Depends(verify_api_key)])
 async def upload_multiple_datasets(files: List[UploadFile] = File(...)):
     """Uploads multiple files into DuckDB and auto-detects JOIN relationships across them."""
     start_time = time.perf_counter()
@@ -199,7 +214,7 @@ def get_relationships():
     }
 
 
-@app.post("/analyze", response_model=AnalyzeResponse, tags=["AI Agent"])
+@app.post("/analyze", response_model=AnalyzeResponse, tags=["AI Agent"], dependencies=[Depends(verify_api_key)])
 def run_analysis(payload: AnalyzeRequest):
     """Runs the Autonomous Data Analyst Agent on the loaded DuckDB tables."""
     if payload.table_name not in engine.tables:
@@ -221,6 +236,13 @@ def run_analysis(payload: AnalyzeRequest):
         result = agent.run(payload.question)
         chart_exists = CHART_PATH.exists()
         elapsed = round(time.perf_counter() - start_time, 2)
+
+        metrics_tracker.record_request(
+            latency_sec=elapsed,
+            success=True,
+            input_tokens=result.get("input_tokens", 0),
+            output_tokens=result.get("output_tokens", 0),
+        )
 
         logger.info(
             "Analysis completed",
@@ -245,6 +267,8 @@ def run_analysis(payload: AnalyzeRequest):
             chart_url="/chart/latest" if chart_exists else None,
         )
     except Exception as e:
+        elapsed = round(time.perf_counter() - start_time, 2)
+        metrics_tracker.record_request(latency_sec=elapsed, success=False)
         logger.error(
             "Agent execution failed",
             extra={"extra_data": {"event": "analyze_error", "table_name": payload.table_name, "error": str(e)}},
@@ -252,7 +276,7 @@ def run_analysis(payload: AnalyzeRequest):
         raise HTTPException(status_code=500, detail=f"Agent execution failed: {str(e)}")
 
 
-@app.post("/analyze/stream", tags=["AI Agent"])
+@app.post("/analyze/stream", tags=["AI Agent"], dependencies=[Depends(verify_api_key)])
 async def run_analysis_stream(payload: AnalyzeRequest):
     """Streams live Server-Sent Events (SSE) for agent progress, tool trace, and final answer."""
     if payload.table_name not in engine.tables:
@@ -291,10 +315,8 @@ async def run_analysis_stream(payload: AnalyzeRequest):
         thread = threading.Thread(target=_worker, daemon=True)
         thread.start()
 
-        tick = 0
         while thread.is_alive():
             await asyncio.sleep(1.5)
-            tick += 1
             elapsed = round(time.perf_counter() - start_time, 1)
             yield _sse_event(
                 "heartbeat",
@@ -302,17 +324,25 @@ async def run_analysis_stream(payload: AnalyzeRequest):
             )
 
         thread.join()
+        elapsed = round(time.perf_counter() - start_time, 2)
 
         if "error" in error_holder:
+            metrics_tracker.record_request(latency_sec=elapsed, success=False)
             yield _sse_event("error", {"message": error_holder["error"]})
             return
 
         result = result_holder["data"]
+        metrics_tracker.record_request(
+            latency_sec=elapsed,
+            success=True,
+            input_tokens=result.get("input_tokens", 0),
+            output_tokens=result.get("output_tokens", 0),
+        )
+
         for step_idx, step in enumerate(result.get("trace", []), start=1):
             yield _sse_event("trace_step", {"step": step_idx, "data": step})
 
         chart_exists = CHART_PATH.exists()
-        elapsed = round(time.perf_counter() - start_time, 2)
         yield _sse_event(
             "complete",
             {
