@@ -15,12 +15,11 @@ from src.logger import get_logger
 logger = get_logger("api")
 
 app = FastAPI(
-    title="Autonomous Data Analyst Agent API",
-    description="Production-grade REST API for privacy-safe DuckDB profiling, read-only SQL, sandboxed Python execution, and self-healing AI analytics.",
-    version="1.0.0",
+    title="Autonomous Data Analyst Agent API (v2.1)",
+    description="Enterprise-grade REST API with multi-table DuckDB storage, auto-schema JOIN detection, read-only SQL guardrails, and self-healing AI analytics.",
+    version="2.1.0",
 )
 
-# Enable CORS so any frontend (React/Next.js/Web App) can connect
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -29,16 +28,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Single session engine (in production, map session_id -> engine)
 engine = DataEngine()
 profiles: Dict[str, Dict[str, Any]] = {}
 CHART_PATH = Path("outputs/latest_chart.html")
 FRONTEND_PATH = Path("frontend/index.html")
+ALLOWED_EXT = {".csv", ".xlsx", ".xls", ".parquet"}
 
 
 # --- Pydantic Schemas ---
 class AnalyzeRequest(BaseModel):
-    table_name: str = Field(..., description="Loaded DuckDB table name")
+    table_name: str = Field(..., description="Primary DuckDB table name")
     question: str = Field(..., min_length=5, description="Business question in plain English")
     max_turns: int = Field(default=6, ge=1, le=10)
 
@@ -50,6 +49,30 @@ class AnalyzeResponse(BaseModel):
     trace: List[Dict[str, Any]]
     chart_available: bool
     chart_url: Optional[str] = None
+
+
+# --- Helper ---
+def _ingest_uploaded_file(file: UploadFile) -> Dict[str, Any]:
+    suffix = Path(file.filename).suffix.lower()
+    if suffix not in ALLOWED_EXT:
+        logger.warning(
+            "Rejected unsupported file upload",
+            extra={"extra_data": {"event": "upload_rejected", "filename": file.filename, "ext": suffix}},
+        )
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported file format: {suffix}. Allowed: {', '.join(ALLOWED_EXT)}",
+        )
+
+    table_name = Path(file.filename).stem.replace(" ", "_").lower()
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        shutil.copyfileobj(file.file, tmp)
+        tmp_path = tmp.name
+
+    safe_table = engine.load_file(tmp_path, table_name=table_name)
+    profile = engine.generate_privacy_safe_profile(safe_table)
+    profiles[safe_table] = profile
+    return {"table_name": safe_table, "profile": profile}
 
 
 # --- Endpoints ---
@@ -64,35 +87,21 @@ def serve_frontend():
 @app.get("/health", tags=["System"])
 def health_check():
     """Production health check endpoint."""
-    return {"status": "healthy", "loaded_tables": engine.tables}
+    return {
+        "status": "healthy",
+        "version": "2.1.0",
+        "loaded_tables": engine.tables,
+        "relationships_count": len(engine.detect_relationships()),
+    }
 
 
 @app.post("/upload", tags=["Data Ingestion"])
 async def upload_dataset(file: UploadFile = File(...)):
-    """Uploads a CSV, Excel, or Parquet file, loads it into DuckDB, and returns a privacy-safe profile."""
-    allowed_ext = {".csv", ".xlsx", ".xls", ".parquet"}
-    suffix = Path(file.filename).suffix.lower()
-    if suffix not in allowed_ext:
-        logger.warning(
-            "Rejected unsupported file upload",
-            extra={"extra_data": {"event": "upload_rejected", "filename": file.filename, "ext": suffix}},
-        )
-        raise HTTPException(
-            status_code=400,
-            detail=f"Unsupported file format: {suffix}. Allowed: {', '.join(allowed_ext)}",
-        )
-
-    table_name = Path(file.filename).stem.replace(" ", "_").lower()
-
-    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-        shutil.copyfileobj(file.file, tmp)
-        tmp_path = tmp.name
-
+    """Uploads a single CSV, Excel, or Parquet file into DuckDB and returns its profile + relationships."""
     start_time = time.perf_counter()
     try:
-        safe_table = engine.load_file(tmp_path, table_name=table_name)
-        profile = engine.generate_privacy_safe_profile(safe_table)
-        profiles[safe_table] = profile
+        result = _ingest_uploaded_file(file)
+        relationships = engine.detect_relationships()
         elapsed = round(time.perf_counter() - start_time, 2)
 
         logger.info(
@@ -100,18 +109,22 @@ async def upload_dataset(file: UploadFile = File(...)):
             extra={
                 "extra_data": {
                     "event": "upload",
-                    "table_name": safe_table,
-                    "rows": profile.get("total_rows"),
-                    "columns": profile.get("total_columns"),
+                    "table_name": result["table_name"],
+                    "rows": result["profile"].get("total_rows"),
+                    "columns": result["profile"].get("total_columns"),
+                    "relationships_found": len(relationships),
                     "latency_sec": elapsed,
                 }
             },
         )
         return {
             "status": "success",
-            "table_name": safe_table,
-            "privacy_safe_profile": profile,
+            "table_name": result["table_name"],
+            "privacy_safe_profile": result["profile"],
+            "relationships": relationships,
         }
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(
             "Failed to load dataset",
@@ -120,15 +133,68 @@ async def upload_dataset(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=f"Failed to load dataset: {str(e)}")
 
 
+@app.post("/upload-multiple", tags=["Data Ingestion"])
+async def upload_multiple_datasets(files: List[UploadFile] = File(...)):
+    """Uploads multiple files into DuckDB and auto-detects JOIN relationships across them."""
+    start_time = time.perf_counter()
+    ingested = []
+    try:
+        for file in files:
+            res = _ingest_uploaded_file(file)
+            ingested.append(res["table_name"])
+
+        relationships = engine.detect_relationships()
+        elapsed = round(time.perf_counter() - start_time, 2)
+
+        logger.info(
+            "Multiple datasets uploaded",
+            extra={
+                "extra_data": {
+                    "event": "upload_multiple",
+                    "tables": ingested,
+                    "relationships_found": len(relationships),
+                    "latency_sec": elapsed,
+                }
+            },
+        )
+        return {
+            "status": "success",
+            "loaded_tables": ingested,
+            "relationships": relationships,
+            "profiles": {t: profiles[t] for t in ingested},
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(
+            "Failed to load multiple datasets",
+            extra={"extra_data": {"event": "upload_multiple_error", "error": str(e)}},
+        )
+        raise HTTPException(status_code=500, detail=f"Failed to load datasets: {str(e)}")
+
+
 @app.get("/tables", tags=["Data Ingestion"])
 def list_tables():
-    """Lists all loaded tables and their metadata."""
-    return {"tables": engine.tables, "profiles": profiles}
+    """Lists all loaded tables, profiles, and auto-detected JOIN relationships."""
+    return {
+        "tables": engine.tables,
+        "profiles": profiles,
+        "relationships": engine.detect_relationships(),
+    }
+
+
+@app.get("/relationships", tags=["Data Ingestion"])
+def get_relationships():
+    """Returns auto-detected JOIN keys across all loaded DuckDB tables."""
+    return {
+        "loaded_tables": engine.tables,
+        "relationships": engine.detect_relationships(),
+    }
 
 
 @app.post("/analyze", response_model=AnalyzeResponse, tags=["AI Agent"])
 def run_analysis(payload: AnalyzeRequest):
-    """Runs the Autonomous Data Analyst Agent on the specified table."""
+    """Runs the Autonomous Data Analyst Agent on the loaded DuckDB tables."""
     if payload.table_name not in engine.tables:
         raise HTTPException(
             status_code=404,

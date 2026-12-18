@@ -1,46 +1,46 @@
 import duckdb
 import pandas as pd
-import json
+import re
 from pathlib import Path
 from typing import Dict, Any, List
 
 
 class DataEngine:
-    """Handles fast data ingestion into DuckDB and privacy-safe schema profiling."""
-
     def __init__(self, db_path: str = ":memory:"):
-        # Using in-memory DuckDB for speed and clean session isolation
-        self.con = duckdb.connect(database=db_path)
+        """Initializes an in-memory DuckDB instance for fast, local SQL analytics."""
+        self.conn = duckdb.connect(database=db_path)
         self.tables: List[str] = []
 
-    def load_file(self, file_path: str, table_name: str = "dataset") -> str:
-        """Loads a CSV, Excel, or Parquet file into DuckDB as a queryable table."""
+    def _sanitize_table_name(self, name: str) -> str:
+        """Creates a SQL-safe table name."""
+        clean = re.sub(r"[^a-zA-Z0-9_]", "_", name.lower()).strip("_")
+        if not clean or clean[0].isdigit():
+            clean = f"t_{clean}"
+        return clean
+
+    def load_file(self, file_path: str, table_name: str = None) -> str:
+        """Loads a CSV, Excel, or Parquet file into DuckDB and registers the table."""
         path = Path(file_path)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {file_path}")
 
-        ext = path.suffix.lower()
-        safe_table = "".join(c if c.isalnum() or c == "_" else "_" for c in table_name)
-        if not safe_table or safe_table[0].isdigit():
-            safe_table = f"t_{safe_table}"
+        raw_name = table_name or path.stem
+        safe_table = self._sanitize_table_name(raw_name)
+        suffix = path.suffix.lower()
 
-        if ext == ".csv":
-            self.con.execute(
-                f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM read_csv_auto('{path.as_posix()}')"
-            )
-        elif ext in [".xlsx", ".xls"]:
+        if suffix == ".csv":
+            df = pd.read_csv(path)
+        elif suffix in (".xlsx", ".xls"):
             df = pd.read_excel(path)
-            self.con.register("temp_df", df)
-            self.con.execute(
-                f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM temp_df"
-            )
-            self.con.unregister("temp_df")
-        elif ext == ".parquet":
-            self.con.execute(
-                f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM read_parquet('{path.as_posix()}')"
-            )
+        elif suffix == ".parquet":
+            df = pd.read_parquet(path)
         else:
-            raise ValueError(f"Unsupported file type: {ext}. Use CSV, Excel, or Parquet.")
+            raise ValueError(f"Unsupported file format: {suffix}")
+
+        # Register and persist inside DuckDB
+        self.conn.register("_tmp_df", df)
+        self.conn.execute(f"CREATE OR REPLACE TABLE {safe_table} AS SELECT * FROM _tmp_df")
+        self.conn.unregister("_tmp_df")
 
         if safe_table not in self.tables:
             self.tables.append(safe_table)
@@ -48,103 +48,110 @@ class DataEngine:
         return safe_table
 
     def generate_privacy_safe_profile(self, table_name: str) -> Dict[str, Any]:
-        """
-        Generates a metadata-only profile (NO raw rows exposed) for the LLM.
-        This ensures client data privacy while giving the agent full schema awareness.
-        """
+        """Generates a schema-only profile (no raw rows exposed to LLM)."""
         if table_name not in self.tables:
-            raise ValueError(f"Table '{table_name}' not loaded.")
+            raise ValueError(f"Table '{table_name}' is not loaded.")
 
-        # Row count
-        total_rows = self.con.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
-
-        # Column schema
-        schema_df = self.con.execute(f"DESCRIBE {table_name}").df()
+        total_rows = self.conn.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+        cols_info = self.conn.execute(f"DESCRIBE {table_name}").fetchall()
 
         columns_profile = []
-        for _, row in schema_df.iterrows():
-            col_name = row["column_name"]
-            col_type = row["column_type"]
-            quoted_col = f'"{col_name}"'
-
-            # Null count & distinct count
-            null_count, distinct_count = self.con.execute(
-                f"""
-                SELECT 
-                    COUNT(*) - COUNT({quoted_col}) AS null_cnt,
-                    COUNT(DISTINCT {quoted_col}) AS distinct_cnt
-                FROM {table_name}
-                """
-            ).fetchone()
-
+        for col_name, col_type, *_ in cols_info:
+            null_count = self.conn.execute(
+                f'SELECT COUNT(*) FROM {table_name} WHERE "{col_name}" IS NULL'
+            ).fetchone()[0]
             null_pct = round((null_count / total_rows) * 100, 2) if total_rows > 0 else 0.0
 
-            col_info: Dict[str, Any] = {
+            distinct_count = self.conn.execute(
+                f'SELECT COUNT(DISTINCT "{col_name}") FROM {table_name}'
+            ).fetchone()[0]
+
+            col_meta: Dict[str, Any] = {
                 "column": col_name,
                 "dtype": col_type,
-                "null_count": int(null_count),
+                "null_count": null_count,
                 "null_pct": null_pct,
-                "distinct_count": int(distinct_count),
+                "distinct_count": distinct_count,
             }
 
-            # Add summary stats for numeric columns (still NO raw rows!)
-            if any(t in col_type.upper() for t in ["INT", "DOUBLE", "FLOAT", "DECIMAL", "BIGINT"]):
-                stats = self.con.execute(
-                    f"""
-                    SELECT 
-                        MIN({quoted_col}), MAX({quoted_col}), 
-                        AVG({quoted_col}), MEDIAN({quoted_col})
-                    FROM {table_name}
-                    """
-                ).fetchone()
-                col_info["stats"] = {
-                    "min": float(stats[0]) if stats[0] is not None else None,
-                    "max": float(stats[1]) if stats[1] is not None else None,
-                    "mean": round(float(stats[2]), 2) if stats[2] is not None else None,
-                    "median": round(float(stats[3]), 2) if stats[3] is not None else None,
-                }
-
-            # For low-cardinality categorical columns, share only the category labels
-            elif col_type.upper() in ["VARCHAR", "TEXT"] and distinct_count <= 10:
-                cats = self.con.execute(
-                    f"SELECT DISTINCT {quoted_col} FROM {table_name} WHERE {quoted_col} IS NOT NULL LIMIT 10"
+            # Low-cardinality categorical preview (safe aggregate labels only)
+            if any(t in col_type.upper() for t in ("VARCHAR", "TEXT", "STRING", "CHAR")) and 0 < distinct_count <= 15:
+                vals = self.conn.execute(
+                    f'SELECT DISTINCT "{col_name}" FROM {table_name} WHERE "{col_name}" IS NOT NULL LIMIT 15'
                 ).fetchall()
-                col_info["categories"] = [str(c[0]) for c in cats]
+                col_meta["sample_categories"] = [v[0] for v in vals]
 
-            columns_profile.append(col_info)
+            # Numeric summary stats
+            if any(t in col_type.upper() for t in ("INT", "DOUBLE", "FLOAT", "DECIMAL", "BIGINT")):
+                stats = self.conn.execute(
+                    f'SELECT MIN("{col_name}"), MAX("{col_name}"), AVG("{col_name}") FROM {table_name}'
+                ).fetchone()
+                col_meta["min"] = stats[0]
+                col_meta["max"] = stats[1]
+                col_meta["mean"] = round(stats[2], 2) if stats[2] is not None else None
+
+            columns_profile.append(col_meta)
 
         return {
             "table_name": table_name,
-            "total_rows": int(total_rows),
-            "total_columns": len(columns_profile),
+            "total_rows": total_rows,
+            "total_columns": len(cols_info),
             "columns": columns_profile,
         }
 
-    def execute_read_only_sql(self, query: str) -> pd.DataFrame:
-        """Executes a SQL query strictly in read-only SELECT/WITH mode."""
-        cleaned = query.strip().lstrip(";").upper()
-        if not (cleaned.startswith("SELECT") or cleaned.startswith("WITH")):
-            raise PermissionError("Security Block: Only SELECT or WITH (read-only) queries are allowed.")
+    def detect_relationships(self) -> List[Dict[str, str]]:
+        """Automatically detects potential JOIN keys across all loaded DuckDB tables."""
+        if len(self.tables) < 2:
+            return []
 
-        forbidden = ["DROP ", "DELETE ", "UPDATE ", "INSERT ", "ALTER ", "TRUNCATE ", "CREATE "]
-        if any(word in cleaned for word in forbidden):
-            raise PermissionError("Security Block: Modifying database operations are strictly prohibited.")
+        relationships = []
+        table_schemas: Dict[str, Dict[str, tuple]] = {}
 
-        return self.con.execute(query).df()
+        for table in self.tables:
+            cols_info = self.conn.execute(f"DESCRIBE {table}").fetchall()
+            table_schemas[table] = {
+                row[0].lower(): (row[0], row[1]) for row in cols_info
+            }
 
+        table_list = list(table_schemas.keys())
+        for i in range(len(table_list)):
+            for j in range(i + 1, len(table_list)):
+                t1, t2 = table_list[i], table_list[j]
+                common_cols = set(table_schemas[t1].keys()).intersection(
+                    set(table_schemas[t2].keys())
+                )
+                for col_lower in common_cols:
+                    if any(k in col_lower for k in ("id", "sku", "code", "key", "name")):
+                        orig_c1, type1 = table_schemas[t1][col_lower]
+                        orig_c2, type2 = table_schemas[t2][col_lower]
+                        relationships.append({
+                            "left_table": t1,
+                            "left_column": orig_c1,
+                            "right_table": t2,
+                            "right_column": orig_c2,
+                            "match_type": f"{type1} <-> {type2}",
+                        })
+        return relationships
 
-if __name__ == "__main__":
-    import tempfile
+    def get_multi_table_context(self) -> Dict[str, Any]:
+        """Returns all table schemas and auto-detected JOIN relationships for the AI agent."""
+        return {
+            "tables": self.tables,
+            "profiles": {t: self.generate_privacy_safe_profile(t) for t in self.tables},
+            "relationships": self.detect_relationships(),
+        }
 
-    sample_data = pd.DataFrame({
-        "order_id": [1, 2, 3, 4],
-        "region": ["Chennai", "Bangalore", "Chennai", "Madurai"],
-        "sales": [1200.5, 850.0, 2300.0, None],
-        "status": ["Completed", "Completed", "Cancelled", "Completed"],
-    })
-    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tmp:
-        sample_data.to_csv(tmp.name, index=False)
-        engine = DataEngine()
-        engine.load_file(tmp.name, "01_sales_orders")
-        profile = engine.generate_privacy_safe_profile("t_01_sales_orders")
-        print(json.dumps(profile, indent=2))
+    def execute_read_only_query(self, query: str) -> pd.DataFrame:
+        """Executes strictly read-only SQL queries (SELECT / WITH)."""
+        cleaned = query.strip().lstrip(";").strip()
+        upper_q = cleaned.upper()
+
+        if not (upper_q.startswith("SELECT") or upper_q.startswith("WITH")):
+            raise ValueError("Security Error: Only SELECT or WITH read-only queries are allowed.")
+
+        blocked = ("DROP ", "DELETE ", "UPDATE ", "INSERT ", "ALTER ", "TRUNCATE ", "CREATE ")
+        for word in blocked:
+            if word in upper_q:
+                raise ValueError(f"Security Error: Blocked keyword '{word.strip()}' detected.")
+
+        return self.conn.execute(cleaned).df()
