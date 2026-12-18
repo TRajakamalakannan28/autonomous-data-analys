@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Data Analyst Agent</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #1a2338;
+      --border: #25304c;
+      --text: #e6ecf5;
+      --muted: #8b9bb8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --error: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(19, 26, 42, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 { font-size: 1.2rem; font-weight: 600; }
+    header span {
+      font-size: 0.78rem;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr 380px;
+      gap: 18px;
+      padding: 18px 24px;
+      flex: 1;
+    }
+
+    @media (max-width: 1150px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .panel h2 {
+      font-size: 0.95rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    label { font-size: 0.82rem; color: var(--muted); }
+
+    input[type="file"], textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.88rem;
+    }
+
+    textarea { resize: vertical; min-height: 92px; outline: none; }
+    textarea:focus { border-color: var(--accent); }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .status {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--card-2);
+      color: var(--muted);
+    }
+    .status.ok { color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status.err { color: var(--error); border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .answer-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      line-height: 1.58;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    iframe {
+      width: 100%;
+      height: 430px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .trace-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trace-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .badge-ok { color: var(--success); }
+    .badge-err { color: var(--error); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Autonomous Data Analyst Agent</h1>
+    <span id="apiHealth">Checking API...</span>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Upload & Privacy Profile -->
+    <section class="panel">
+      <h2>1. Data Ingestion & Privacy</h2>
+      <label for="fileInput">Upload CSV, Excel, or Parquet</label>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.parquet" />
+      <button id="uploadBtn" onclick="uploadFile()">Upload to DuckDB</button>
+      <div id="uploadStatus" class="status">No dataset loaded yet.</div>
+
+      <h2>Schema-Only Profile</h2>
+      <label>Metadata sent to LLM (no raw rows):</label>
+      <pre id="profileJson">{}</pre>
+    </section>
+
+    <!-- Center: Query, Answer & Chart -->
+    <section class="panel">
+      <h2>2. Ask a Business Question</h2>
+      <textarea
+        id="questionInput"
+        placeholder="Example: Give me a summary of products by category with average price and generate a bar chart."
+      ></textarea>
+      <button id="analyzeBtn" onclick="runAnalysis()">Run Autonomous Analysis</button>
+      <div id="analyzeStatus" class="status">Upload a dataset to begin.</div>
+
+      <h2>Executive Summary</h2>
+      <div id="answerBox" class="answer-box">Your analysis results will appear here.</div>
+
+      <div id="chartSection" style="display: none;">
+        <h2>Interactive Visualization</h2>
+        <iframe id="chartFrame" src=""></iframe>
+      </div>
+    </section>
+
+    <!-- Right: Observable Reasoning Trace -->
+    <section class="panel">
+      <h2>3. Agent Reasoning Trace</h2>
+      <div id="traceContainer" class="status">Live SQL & Python tool steps will appear here.</div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+    let activeTable = null;
+
+    async function checkHealth() {
+      const el = document.getElementById("apiHealth");
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        if (res.ok) {
+          el.textContent = "● FastAPI Online";
+        } else {
+          el.textContent = "● API Error";
+        }
+      } catch {
+        el.textContent = "● API Offline";
+        el.style.color = "#ef4444";
+      }
+    }
+
+    async function uploadFile() {
+      const fileInput = document.getElementById("fileInput");
+      const status = document.getElementById("uploadStatus");
+      const profileJson = document.getElementById("profileJson");
+      if (!fileInput.files.length) {
+        status.className = "status err";
+        status.textContent = "Please choose a file first.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      status.className = "status";
+      status.textContent = "Uploading & profiling in DuckDB...";
+
+      try {
+        const res = await fetch(`${API_BASE}/upload`, {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Upload failed");
+
+        activeTable = data.table_name;
+        status.className = "status ok";
+        status.textContent = `Loaded table: ${activeTable}`;
+        profileJson.textContent = JSON.stringify(data.privacy_safe_profile, null, 2);
+        document.getElementById("analyzeStatus").textContent = `Ready to query ${activeTable}.`;
+      } catch (err) {
+        status.className = "status err";
+        status.textContent = err.message;
+      }
+    }
+
+    async function runAnalysis() {
+      const question = document.getElementById("questionInput").value.trim();
+      const status = document.getElementById("analyzeStatus");
+      const answerBox = document.getElementById("answerBox");
+      const traceContainer = document.getElementById("traceContainer");
+      const chartSection = document.getElementById("chartSection");
+      const chartFrame = document.getElementById("chartFrame");
+      const btn = document.getElementById("analyzeBtn");
+
+      if (!activeTable) {
+        status.className = "status err";
+        status.textContent = "Upload a dataset first.";
+        return;
+      }
+      if (!question) {
+        status.className = "status err";
+        status.textContent = "Enter a business question.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "status";
+      status.textContent = "Agent is planning, querying DuckDB, and analyzing...";
+      answerBox.textContent = "Working on it...";
+      chartSection.style.display = "none";
+
+      try {
+        const res = await fetch(`${API_BASE}/analyze`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            table_name: activeTable,
+            question,
+            max_turns: 6,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Analysis failed");
+
+        status.className = "status ok";
+        status.textContent = `Done in ${data.turns_used} turns (${data.trace.length} tool calls).`;
+        answerBox.textContent = data.answer;
+
+        if (data.chart_available && data.chart_url) {
+          chartFrame.src = `${API_BASE}${data.chart_url}?t=${Date.now()}`;
+          chartSection.style.display = "block";
+        }
+
+        traceContainer.innerHTML = "";
+        data.trace.forEach((step, idx) => {
+          const card = document.createElement("div");
+          card.className = "trace-card";
+          const ok = step.status === "success";
+          const inputCode = step.tool === "run_sql_query" ? step.input.query : step.input.code;
+          card.innerHTML = `
+            <div class="trace-head">
+              <span>Step ${idx + 1} · Turn ${step.turn} · ${step.tool}</span>
+              <span class="${ok ? "badge-ok" : "badge-err"}">${ok ? "SUCCESS" : "ERROR"}</span>
+            </div>
+            <pre>${escapeHtml(inputCode || "")}</pre>
+          `;
+          traceContainer.appendChild(card);
+        });
+      } catch (err) {
+        status.className = "status err";
+        status.textContent = err.message;
+        answerBox.textContent = "Failed to complete analysis.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    checkHealth();
+  </script>
+</body>
+</html>

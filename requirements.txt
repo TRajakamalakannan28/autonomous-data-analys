@@ -1,0 +1,10 @@
+duckdb
+pandas
+numpy
+scipy
+plotly
+streamlit
+python-dotenv
+fastapi
+uvicorn
+python-multipart
