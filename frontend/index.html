@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Autonomous Data Analyst Agent</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -130,14 +131,56 @@
       word-break: break-word;
     }
 
+    /* Rendered Markdown styles for Executive Summary */
     .answer-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
-      line-height: 1.58;
+      padding: 16px 18px;
+      line-height: 1.62;
       font-size: 0.9rem;
-      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .answer-box h1, .answer-box h2, .answer-box h3 {
+      color: var(--text);
+      margin: 14px 0 8px;
+      font-weight: 600;
+      border: none;
+      padding: 0;
+    }
+    .answer-box h3 { font-size: 1rem; color: #93c5fd; }
+    .answer-box p { margin: 8px 0; }
+    .answer-box ul, .answer-box ol { margin: 8px 0 8px 20px; }
+    .answer-box li { margin: 4px 0; }
+    .answer-box hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .answer-box code {
+      background: #090d16;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+      color: #a5f3fc;
+    }
+    .answer-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.86rem;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .answer-box th, .answer-box td {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .answer-box th {
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .answer-box tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
     }
 
     iframe {
@@ -194,7 +237,7 @@
       <h2>2. Ask a Business Question</h2>
       <textarea
         id="questionInput"
-        placeholder="Example: Give me a summary of products by category with average price and generate a bar chart."
+        placeholder="Example: Join t_03_sales_order_lines with t_01_product_master and t_07_sku_channel_economics on SKU_ID. Show top 5 categories by Net_Sales_Value_INR and generate a bar chart."
       ></textarea>
       <button id="analyzeBtn" onclick="runAnalysisStream()">Run Live Streaming Analysis</button>
       <div id="analyzeStatus" class="status">Upload a dataset to begin.</div>
@@ -219,13 +262,25 @@
     const API_BASE = "http://127.0.0.1:8000";
     let activeTable = null;
 
+    if (window.marked) {
+      marked.setOptions({ breaks: true, gfm: true });
+    }
+
+    function renderMarkdown(el, text) {
+      if (window.marked && typeof marked.parse === "function") {
+        el.innerHTML = marked.parse(text || "");
+      } else {
+        el.textContent = text || "";
+      }
+    }
+
     async function checkHealth() {
       const el = document.getElementById("apiHealth");
       try {
         const res = await fetch(`${API_BASE}/health`);
         if (res.ok) {
           const data = await res.json();
-          el.textContent = `● FastAPI Online (v${data.version || "2.3"})`;
+          el.textContent = `● FastAPI Online (v${data.version || "3.1.0"})`;
         } else {
           el.textContent = "● API Error";
         }
@@ -373,7 +428,7 @@
             } else if (eventType === "complete") {
               status.className = "status ok";
               status.textContent = `Done in ${payload.turns_used} turns (${payload.latency_sec}s, ${traceCount} tool calls).`;
-              answerBox.textContent = payload.answer;
+              renderMarkdown(answerBox, payload.answer);
               if (payload.chart_available && payload.chart_url) {
                 chartFrame.src = `${API_BASE}${payload.chart_url}?t=${Date.now()}`;
                 chartSection.style.display = "block";
