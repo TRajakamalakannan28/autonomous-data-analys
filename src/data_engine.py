@@ -9,6 +9,7 @@ class DataEngine:
     def __init__(self, db_path: str = ":memory:"):
         """Initializes an in-memory DuckDB instance for fast, local SQL analytics."""
         self.conn = duckdb.connect(database=db_path)
+        self.con = self.conn  # Backward-compatible alias for agent_graph.py
         self.tables: List[str] = []
 
     def _sanitize_table_name(self, name: str) -> str:

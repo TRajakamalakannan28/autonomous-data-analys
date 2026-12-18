@@ -1,0 +1,939 @@
+Customer_ID,Customer_Name,Channel,Customer_Type,Parent_Customer_ID,Region,City,Location_ID,Customer_Tier,Active_From,Active_To,Service_SLA_Days
+C00001,North Distributor 01,GT,Distributor,,North,Delhi,LOC0001,C,2023-01-01,,3
+C00002,South Distributor 02,GT,Distributor,,South,Chennai,LOC0002,A,2023-01-01,,5
+C00003,West Distributor 03,GT,Distributor,,West,Ahmedabad,LOC0003,C,2023-01-01,,2
+C00004,East Distributor 04,GT,Distributor,,East,Guwahati,LOC0004,B,2023-01-01,,5
+C00005,North Distributor 05,GT,Distributor,,North,Delhi,LOC0005,A,2023-01-01,,2
+C00006,South Distributor 06,GT,Distributor,,South,Chennai,LOC0006,B,2023-01-01,,5
+C00007,West Distributor 07,GT,Distributor,,West,Ahmedabad,LOC0007,A,2023-01-01,,2
+C00008,East Distributor 08,GT,Distributor,,East,Guwahati,LOC0008,B,2023-01-01,,4
+C00009,North Distributor 09,GT,Distributor,,North,Delhi,LOC0009,B,2023-01-01,,5
+C00010,South Distributor 10,GT,Distributor,,South,Chennai,LOC0010,A,2023-01-01,,4
+C00011,West Distributor 11,GT,Distributor,,West,Ahmedabad,LOC0011,B,2023-01-01,,4
+C00012,East Distributor 12,GT,Distributor,,East,Guwahati,LOC0012,C,2023-01-01,,2
+C00013,North Distributor 13,GT,Distributor,,North,Delhi,LOC0013,A,2023-01-01,,5
+C00014,South Distributor 14,GT,Distributor,,South,Chennai,LOC0014,B,2023-01-01,,4
+C00015,West Distributor 15,GT,Distributor,,West,Ahmedabad,LOC0015,B,2023-01-01,,2
+C00016,East Distributor 16,GT,Distributor,,East,Guwahati,LOC0016,B,2023-01-01,,4
+C00017,North Distributor 17,GT,Distributor,,North,Delhi,LOC0017,A,2023-01-01,,3
+C00018,South Distributor 18,GT,Distributor,,South,Chennai,LOC0018,C,2023-01-01,,2
+C00019,West Distributor 19,GT,Distributor,,West,Ahmedabad,LOC0019,C,2023-01-01,,5
+C00020,East Distributor 20,GT,Distributor,,East,Guwahati,LOC0020,C,2023-01-01,,5
+C00021,North Distributor 21,GT,Distributor,,North,Delhi,LOC0021,B,2023-01-01,,2
+C00022,South Distributor 22,GT,Distributor,,South,Chennai,LOC0022,C,2023-01-01,,5
+C00023,West Distributor 23,GT,Distributor,,West,Ahmedabad,LOC0023,B,2023-01-01,,4
+C00024,East Distributor 24,GT,Distributor,,East,Guwahati,LOC0024,C,2023-01-01,,4
+C00025,North Distributor 25,GT,Distributor,,North,Delhi,LOC0025,B,2023-01-01,,3
+C00026,South Distributor 26,GT,Distributor,,South,Chennai,LOC0026,B,2023-01-01,,2
+C00027,West Distributor 27,GT,Distributor,,West,Ahmedabad,LOC0027,B,2023-01-01,,4
+C00028,East Distributor 28,GT,Distributor,,East,Guwahati,LOC0028,C,2023-01-01,,3
+C00029,North Distributor 29,GT,Distributor,,North,Delhi,LOC0029,B,2023-01-01,,3
+C00030,South Distributor 30,GT,Distributor,,South,Chennai,LOC0030,C,2023-01-01,,5
+C00031,West Distributor 31,GT,Distributor,,West,Ahmedabad,LOC0031,A,2023-01-01,,3
+C00032,East Distributor 32,GT,Distributor,,East,Guwahati,LOC0032,C,2023-01-01,,5
+C00033,North Distributor 33,GT,Distributor,,North,Delhi,LOC0033,C,2023-01-01,,2
+C00034,South Distributor 34,GT,Distributor,,South,Chennai,LOC0034,A,2023-01-01,,2
+C00035,West Distributor 35,GT,Distributor,,West,Ahmedabad,LOC0035,B,2023-01-01,,3
+C00036,Delhi Retailer 0001,GT,Retailer,C00001,North,Delhi,LOC0100,C,2023-04-06,,2
+C00037,Chennai Retailer 0002,GT,Retailer,C00002,South,Chennai,LOC0101,B,2023-08-22,,3
+C00038,Ahmedabad Retailer 0003,GT,Retailer,C00003,West,Ahmedabad,LOC0102,B,2023-10-12,,5
+C00039,Guwahati Retailer 0004,GT,Retailer,C00004,East,Guwahati,LOC0103,C,2023-08-12,,3
+C00040,Delhi Retailer 0005,GT,Retailer,C00005,North,Delhi,LOC0104,B,2023-05-25,,5
+C00041,Chennai Retailer 0006,GT,Retailer,C00006,South,Chennai,LOC0105,A,2023-08-09,,5
+C00042,Ahmedabad Retailer 0007,GT,Retailer,C00007,West,Ahmedabad,LOC0106,B,2023-05-25,,5
+C00043,Guwahati Retailer 0008,GT,Retailer,C00008,East,Guwahati,LOC0107,B,2023-08-12,,5
+C00044,Delhi Retailer 0009,GT,Retailer,C00009,North,Delhi,LOC0108,C,2023-04-17,,4
+C00045,Chennai Retailer 0010,GT,Retailer,C00010,South,Chennai,LOC0109,B,2023-09-24,,3
+C00046,Ahmedabad Retailer 0011,GT,Retailer,C00011,West,Ahmedabad,LOC0110,B,2024-01-07,,5
+C00047,Guwahati Retailer 0012,GT,Retailer,C00012,East,Guwahati,LOC0111,C,2023-01-16,,4
+C00048,Delhi Retailer 0013,GT,Retailer,C00013,North,Delhi,LOC0112,B,2023-02-16,,4
+C00049,Chennai Retailer 0014,GT,Retailer,C00014,South,Chennai,LOC0113,C,2024-01-09,,4
+C00050,Ahmedabad Retailer 0015,GT,Retailer,C00015,West,Ahmedabad,LOC0114,B,2023-10-01,,5
+C00051,Guwahati Retailer 0016,GT,Retailer,C00016,East,Guwahati,LOC0115,C,2023-02-14,,4
+C00052,Delhi Retailer 0017,GT,Retailer,C00017,North,Delhi,LOC0116,C,2023-12-19,,2
+C00053,Chennai Retailer 0018,GT,Retailer,C00018,South,Chennai,LOC0117,C,2023-07-19,,2
+C00054,Ahmedabad Retailer 0019,GT,Retailer,C00019,West,Ahmedabad,LOC0118,B,2024-01-16,,4
+C00055,Guwahati Retailer 0020,GT,Retailer,C00020,East,Guwahati,LOC0119,C,2023-10-15,,4
+C00056,Delhi Retailer 0021,GT,Retailer,C00021,North,Delhi,LOC0120,C,2023-07-05,,5
+C00057,Chennai Retailer 0022,GT,Retailer,C00022,South,Chennai,LOC0121,C,2023-06-16,,3
+C00058,Ahmedabad Retailer 0023,GT,Retailer,C00023,West,Ahmedabad,LOC0122,C,2023-11-12,,5
+C00059,Guwahati Retailer 0024,GT,Retailer,C00024,East,Guwahati,LOC0123,C,2023-06-12,,3
+C00060,Delhi Retailer 0025,GT,Retailer,C00025,North,Delhi,LOC0124,B,2023-03-17,,7
+C00061,Chennai Retailer 0026,GT,Retailer,C00026,South,Chennai,LOC0125,B,2023-10-14,,3
+C00062,Ahmedabad Retailer 0027,GT,Retailer,C00027,West,Ahmedabad,LOC0126,A,2023-08-17,,3
+C00063,Guwahati Retailer 0028,GT,Retailer,C00028,East,Guwahati,LOC0127,C,2023-11-26,,7
+C00064,Delhi Retailer 0029,GT,Retailer,C00029,North,Delhi,LOC0128,C,2023-08-12,,7
+C00065,Chennai Retailer 0030,GT,Retailer,C00030,South,Chennai,LOC0129,B,2023-09-13,,5
+C00066,Ahmedabad Retailer 0031,GT,Retailer,C00031,West,Ahmedabad,LOC0130,B,2023-05-03,,5
+C00067,Guwahati Retailer 0032,GT,Retailer,C00032,East,Guwahati,LOC0131,B,2023-01-28,,4
+C00068,Delhi Retailer 0033,GT,Retailer,C00033,North,Delhi,LOC0132,A,2024-01-06,,5
+C00069,Chennai Retailer 0034,GT,Retailer,C00034,South,Chennai,LOC0133,B,2024-01-03,,5
+C00070,Ahmedabad Retailer 0035,GT,Retailer,C00035,West,Ahmedabad,LOC0134,C,2024-02-01,,2
+C00071,Guwahati Retailer 0036,GT,Retailer,C00001,East,Guwahati,LOC0135,C,2023-04-03,,7
+C00072,Delhi Retailer 0037,GT,Retailer,C00002,North,Delhi,LOC0136,C,2023-04-18,,5
+C00073,Chennai Retailer 0038,GT,Retailer,C00003,South,Chennai,LOC0137,B,2023-06-18,,7
+C00074,Ahmedabad Retailer 0039,GT,Retailer,C00004,West,Ahmedabad,LOC0138,B,2023-04-02,,3
+C00075,Guwahati Retailer 0040,GT,Retailer,C00005,East,Guwahati,LOC0139,C,2023-09-27,,3
+C00076,Delhi Retailer 0041,GT,Retailer,C00006,North,Delhi,LOC0140,C,2023-01-25,,4
+C00077,Chennai Retailer 0042,GT,Retailer,C00007,South,Chennai,LOC0141,C,2023-04-07,,4
+C00078,Ahmedabad Retailer 0043,GT,Retailer,C00008,West,Ahmedabad,LOC0142,C,2023-06-08,,7
+C00079,Guwahati Retailer 0044,GT,Retailer,C00009,East,Guwahati,LOC0143,C,2023-01-09,,4
+C00080,Delhi Retailer 0045,GT,Retailer,C00010,North,Delhi,LOC0144,A,2023-10-24,,5
+C00081,Chennai Retailer 0046,GT,Retailer,C00011,South,Chennai,LOC0145,C,2023-08-28,,3
+C00082,Ahmedabad Retailer 0047,GT,Retailer,C00012,West,Ahmedabad,LOC0146,C,2023-01-27,,4
+C00083,Guwahati Retailer 0048,GT,Retailer,C00013,East,Guwahati,LOC0147,C,2023-01-14,,3
+C00084,Delhi Retailer 0049,GT,Retailer,C00014,North,Delhi,LOC0148,C,2023-11-16,,3
+C00085,Chennai Retailer 0050,GT,Retailer,C00015,South,Chennai,LOC0149,A,2023-05-16,,4
+C00086,Ahmedabad Retailer 0051,GT,Retailer,C00016,West,Ahmedabad,LOC0150,C,2024-01-16,,7
+C00087,Guwahati Retailer 0052,GT,Retailer,C00017,East,Guwahati,LOC0151,B,2023-06-12,,7
+C00088,Delhi Retailer 0053,GT,Retailer,C00018,North,Delhi,LOC0152,B,2023-07-30,,2
+C00089,Chennai Retailer 0054,GT,Retailer,C00019,South,Chennai,LOC0153,C,2023-09-16,,5
+C00090,Ahmedabad Retailer 0055,GT,Retailer,C00020,West,Ahmedabad,LOC0154,C,2023-05-08,,2
+C00091,Guwahati Retailer 0056,GT,Retailer,C00021,East,Guwahati,LOC0155,A,2023-03-01,,4
+C00092,Delhi Retailer 0057,GT,Retailer,C00022,North,Delhi,LOC0156,C,2023-02-26,,7
+C00093,Chennai Retailer 0058,GT,Retailer,C00023,South,Chennai,LOC0157,C,2023-08-19,,4
+C00094,Ahmedabad Retailer 0059,GT,Retailer,C00024,West,Ahmedabad,LOC0158,B,2023-12-08,,7
+C00095,Guwahati Retailer 0060,GT,Retailer,C00025,East,Guwahati,LOC0159,C,2023-08-23,,5
+C00096,Delhi Retailer 0061,GT,Retailer,C00026,North,Delhi,LOC0160,C,2023-06-27,,2
+C00097,Chennai Retailer 0062,GT,Retailer,C00027,South,Chennai,LOC0161,B,2023-10-05,,7
+C00098,Ahmedabad Retailer 0063,GT,Retailer,C00028,West,Ahmedabad,LOC0162,B,2023-03-29,,4
+C00099,Guwahati Retailer 0064,GT,Retailer,C00029,East,Guwahati,LOC0163,B,2023-03-08,,4
+C00100,Delhi Retailer 0065,GT,Retailer,C00030,North,Delhi,LOC0164,B,2023-11-08,,2
+C00101,Chennai Retailer 0066,GT,Retailer,C00031,South,Chennai,LOC0165,C,2023-01-02,,5
+C00102,Ahmedabad Retailer 0067,GT,Retailer,C00032,West,Ahmedabad,LOC0166,B,2024-01-27,,4
+C00103,Guwahati Retailer 0068,GT,Retailer,C00033,East,Guwahati,LOC0167,B,2023-09-29,,2
+C00104,Delhi Retailer 0069,GT,Retailer,C00034,North,Delhi,LOC0168,C,2024-01-04,,4
+C00105,Chennai Retailer 0070,GT,Retailer,C00035,South,Chennai,LOC0169,C,2023-07-08,,2
+C00106,Ahmedabad Retailer 0071,GT,Retailer,C00001,West,Ahmedabad,LOC0170,B,2024-02-03,,7
+C00107,Guwahati Retailer 0072,GT,Retailer,C00002,East,Guwahati,LOC0171,B,2023-04-09,,2
+C00108,Delhi Retailer 0073,GT,Retailer,C00003,North,Delhi,LOC0172,C,2024-01-24,,5
+C00109,Chennai Retailer 0074,GT,Retailer,C00004,South,Chennai,LOC0173,B,2023-02-17,,4
+C00110,Ahmedabad Retailer 0075,GT,Retailer,C00005,West,Ahmedabad,LOC0174,C,2023-10-15,,5
+C00111,Guwahati Retailer 0076,GT,Retailer,C00006,East,Guwahati,LOC0175,C,2023-09-25,,7
+C00112,Delhi Retailer 0077,GT,Retailer,C00007,North,Delhi,LOC0176,B,2023-12-12,,7
+C00113,Chennai Retailer 0078,GT,Retailer,C00008,South,Chennai,LOC0177,B,2023-03-02,,7
+C00114,Ahmedabad Retailer 0079,GT,Retailer,C00009,West,Ahmedabad,LOC0178,B,2023-03-25,,5
+C00115,Guwahati Retailer 0080,GT,Retailer,C00010,East,Guwahati,LOC0179,B,2023-07-30,,4
+C00116,Delhi Retailer 0081,GT,Retailer,C00011,North,Delhi,LOC0180,B,2023-07-09,,2
+C00117,Chennai Retailer 0082,GT,Retailer,C00012,South,Chennai,LOC0181,B,2023-09-08,,7
+C00118,Ahmedabad Retailer 0083,GT,Retailer,C00013,West,Ahmedabad,LOC0182,C,2024-01-11,,7
+C00119,Guwahati Retailer 0084,GT,Retailer,C00014,East,Guwahati,LOC0183,B,2023-08-31,,4
+C00120,Delhi Retailer 0085,GT,Retailer,C00015,North,Delhi,LOC0184,B,2023-06-02,,2
+C00121,Chennai Retailer 0086,GT,Retailer,C00016,South,Chennai,LOC0185,B,2023-06-30,,2
+C00122,Ahmedabad Retailer 0087,GT,Retailer,C00017,West,Ahmedabad,LOC0186,C,2023-06-22,,5
+C00123,Guwahati Retailer 0088,GT,Retailer,C00018,East,Guwahati,LOC0187,C,2023-10-30,,3
+C00124,Delhi Retailer 0089,GT,Retailer,C00019,North,Delhi,LOC0188,B,2023-01-26,,2
+C00125,Chennai Retailer 0090,GT,Retailer,C00020,South,Chennai,LOC0189,C,2023-07-08,,4
+C00126,Ahmedabad Retailer 0091,GT,Retailer,C00021,West,Ahmedabad,LOC0190,C,2023-05-12,,3
+C00127,Guwahati Retailer 0092,GT,Retailer,C00022,East,Guwahati,LOC0191,B,2023-05-09,,5
+C00128,Delhi Retailer 0093,GT,Retailer,C00023,North,Delhi,LOC0192,C,2023-04-02,,7
+C00129,Chennai Retailer 0094,GT,Retailer,C00024,South,Chennai,LOC0193,A,2023-02-04,,5
+C00130,Ahmedabad Retailer 0095,GT,Retailer,C00025,West,Ahmedabad,LOC0194,C,2023-03-27,,4
+C00131,Guwahati Retailer 0096,GT,Retailer,C00026,East,Guwahati,LOC0195,C,2023-07-23,,5
+C00132,Delhi Retailer 0097,GT,Retailer,C00027,North,Delhi,LOC0196,C,2023-04-26,,4
+C00133,Chennai Retailer 0098,GT,Retailer,C00028,South,Chennai,LOC0197,C,2023-05-22,,2
+C00134,Ahmedabad Retailer 0099,GT,Retailer,C00029,West,Ahmedabad,LOC0198,B,2023-07-02,,4
+C00135,Guwahati Retailer 0100,GT,Retailer,C00030,East,Guwahati,LOC0199,C,2023-10-28,,4
+C00136,Delhi Retailer 0101,GT,Retailer,C00031,North,Delhi,LOC0200,B,2023-07-07,,5
+C00137,Chennai Retailer 0102,GT,Retailer,C00032,South,Chennai,LOC0201,B,2023-08-14,,5
+C00138,Ahmedabad Retailer 0103,GT,Retailer,C00033,West,Ahmedabad,LOC0202,A,2023-04-15,,5
+C00139,Guwahati Retailer 0104,GT,Retailer,C00034,East,Guwahati,LOC0203,C,2023-10-29,,5
+C00140,Delhi Retailer 0105,GT,Retailer,C00035,North,Delhi,LOC0204,B,2023-12-08,,3
+C00141,Chennai Retailer 0106,GT,Retailer,C00001,South,Chennai,LOC0205,A,2023-08-16,,4
+C00142,Ahmedabad Retailer 0107,GT,Retailer,C00002,West,Ahmedabad,LOC0206,A,2023-08-10,,3
+C00143,Guwahati Retailer 0108,GT,Retailer,C00003,East,Guwahati,LOC0207,C,2023-07-30,,5
+C00144,Delhi Retailer 0109,GT,Retailer,C00004,North,Delhi,LOC0208,C,2023-10-27,,5
+C00145,Chennai Retailer 0110,GT,Retailer,C00005,South,Chennai,LOC0209,B,2023-05-11,,3
+C00146,Ahmedabad Retailer 0111,GT,Retailer,C00006,West,Ahmedabad,LOC0210,C,2023-07-30,,3
+C00147,Guwahati Retailer 0112,GT,Retailer,C00007,East,Guwahati,LOC0211,B,2023-01-19,,4
+C00148,Delhi Retailer 0113,GT,Retailer,C00008,North,Delhi,LOC0212,B,2023-09-14,,4
+C00149,Chennai Retailer 0114,GT,Retailer,C00009,South,Chennai,LOC0213,C,2023-04-28,,5
+C00150,Ahmedabad Retailer 0115,GT,Retailer,C00010,West,Ahmedabad,LOC0214,B,2023-12-25,,3
+C00151,Guwahati Retailer 0116,GT,Retailer,C00011,East,Guwahati,LOC0215,B,2024-01-19,,5
+C00152,Delhi Retailer 0117,GT,Retailer,C00012,North,Delhi,LOC0216,C,2023-10-23,,4
+C00153,Chennai Retailer 0118,GT,Retailer,C00013,South,Chennai,LOC0217,B,2023-03-06,,5
+C00154,Ahmedabad Retailer 0119,GT,Retailer,C00014,West,Ahmedabad,LOC0218,C,2023-06-26,,2
+C00155,Guwahati Retailer 0120,GT,Retailer,C00015,East,Guwahati,LOC0219,B,2024-01-25,,4
+C00156,Delhi Retailer 0121,GT,Retailer,C00016,North,Delhi,LOC0220,C,2023-09-24,,7
+C00157,Chennai Retailer 0122,GT,Retailer,C00017,South,Chennai,LOC0221,C,2023-06-04,,4
+C00158,Ahmedabad Retailer 0123,GT,Retailer,C00018,West,Ahmedabad,LOC0222,B,2023-07-21,,3
+C00159,Guwahati Retailer 0124,GT,Retailer,C00019,East,Guwahati,LOC0223,B,2024-01-14,,4
+C00160,Delhi Retailer 0125,GT,Retailer,C00020,North,Delhi,LOC0224,C,2023-12-05,,2
+C00161,Chennai Retailer 0126,GT,Retailer,C00021,South,Chennai,LOC0225,B,2023-11-24,,7
+C00162,Ahmedabad Retailer 0127,GT,Retailer,C00022,West,Ahmedabad,LOC0226,C,2023-09-16,,3
+C00163,Guwahati Retailer 0128,GT,Retailer,C00023,East,Guwahati,LOC0227,B,2023-09-27,,5
+C00164,Delhi Retailer 0129,GT,Retailer,C00024,North,Delhi,LOC0228,C,2023-07-24,,7
+C00165,Chennai Retailer 0130,GT,Retailer,C00025,South,Chennai,LOC0229,C,2023-12-24,,7
+C00166,Ahmedabad Retailer 0131,GT,Retailer,C00026,West,Ahmedabad,LOC0230,C,2023-04-09,,7
+C00167,Guwahati Retailer 0132,GT,Retailer,C00027,East,Guwahati,LOC0231,B,2023-08-04,,2
+C00168,Delhi Retailer 0133,GT,Retailer,C00028,North,Delhi,LOC0232,A,2023-03-21,,5
+C00169,Chennai Retailer 0134,GT,Retailer,C00029,South,Chennai,LOC0233,A,2023-12-04,,4
+C00170,Ahmedabad Retailer 0135,GT,Retailer,C00030,West,Ahmedabad,LOC0234,C,2023-04-25,,4
+C00171,Guwahati Retailer 0136,GT,Retailer,C00031,East,Guwahati,LOC0235,B,2023-05-13,,2
+C00172,Delhi Retailer 0137,GT,Retailer,C00032,North,Delhi,LOC0236,B,2023-06-21,,2
+C00173,Chennai Retailer 0138,GT,Retailer,C00033,South,Chennai,LOC0237,C,2023-04-12,,4
+C00174,Ahmedabad Retailer 0139,GT,Retailer,C00034,West,Ahmedabad,LOC0238,C,2023-12-16,,7
+C00175,Guwahati Retailer 0140,GT,Retailer,C00035,East,Guwahati,LOC0239,B,2023-02-22,,7
+C00176,Delhi Retailer 0141,GT,Retailer,C00001,North,Delhi,LOC0240,C,2023-02-16,,7
+C00177,Chennai Retailer 0142,GT,Retailer,C00002,South,Chennai,LOC0241,C,2023-07-22,,5
+C00178,Ahmedabad Retailer 0143,GT,Retailer,C00003,West,Ahmedabad,LOC0242,C,2023-11-04,,3
+C00179,Guwahati Retailer 0144,GT,Retailer,C00004,East,Guwahati,LOC0243,C,2023-10-03,,5
+C00180,Delhi Retailer 0145,GT,Retailer,C00005,North,Delhi,LOC0244,C,2023-02-25,,7
+C00181,Chennai Retailer 0146,GT,Retailer,C00006,South,Chennai,LOC0245,C,2023-07-23,,2
+C00182,Ahmedabad Retailer 0147,GT,Retailer,C00007,West,Ahmedabad,LOC0246,B,2023-07-16,,2
+C00183,Guwahati Retailer 0148,GT,Retailer,C00008,East,Guwahati,LOC0247,C,2023-12-03,,4
+C00184,Delhi Retailer 0149,GT,Retailer,C00009,North,Delhi,LOC0248,C,2023-09-24,,4
+C00185,Chennai Retailer 0150,GT,Retailer,C00010,South,Chennai,LOC0249,C,2023-07-07,,2
+C00186,Ahmedabad Retailer 0151,GT,Retailer,C00011,West,Ahmedabad,LOC0250,C,2023-04-30,,4
+C00187,Guwahati Retailer 0152,GT,Retailer,C00012,East,Guwahati,LOC0251,A,2023-01-11,,4
+C00188,Delhi Retailer 0153,GT,Retailer,C00013,North,Delhi,LOC0252,B,2023-02-20,,5
+C00189,Chennai Retailer 0154,GT,Retailer,C00014,South,Chennai,LOC0253,B,2023-06-14,,7
+C00190,Ahmedabad Retailer 0155,GT,Retailer,C00015,West,Ahmedabad,LOC0254,A,2023-09-27,,3
+C00191,Guwahati Retailer 0156,GT,Retailer,C00016,East,Guwahati,LOC0255,B,2023-11-04,,2
+C00192,Delhi Retailer 0157,GT,Retailer,C00017,North,Delhi,LOC0256,C,2023-10-22,,7
+C00193,Chennai Retailer 0158,GT,Retailer,C00018,South,Chennai,LOC0257,A,2024-01-03,,7
+C00194,Ahmedabad Retailer 0159,GT,Retailer,C00019,West,Ahmedabad,LOC0258,C,2023-01-28,,3
+C00195,Guwahati Retailer 0160,GT,Retailer,C00020,East,Guwahati,LOC0259,C,2023-04-01,,4
+C00196,Delhi Retailer 0161,GT,Retailer,C00021,North,Delhi,LOC0260,B,2023-07-22,,4
+C00197,Chennai Retailer 0162,GT,Retailer,C00022,South,Chennai,LOC0261,C,2023-07-14,,3
+C00198,Ahmedabad Retailer 0163,GT,Retailer,C00023,West,Ahmedabad,LOC0262,C,2023-07-30,,4
+C00199,Guwahati Retailer 0164,GT,Retailer,C00024,East,Guwahati,LOC0263,C,2023-08-19,,2
+C00200,Delhi Retailer 0165,GT,Retailer,C00025,North,Delhi,LOC0264,C,2023-08-19,,5
+C00201,Chennai Retailer 0166,GT,Retailer,C00026,South,Chennai,LOC0265,C,2023-08-31,,5
+C00202,Ahmedabad Retailer 0167,GT,Retailer,C00027,West,Ahmedabad,LOC0266,C,2023-01-01,,7
+C00203,Guwahati Retailer 0168,GT,Retailer,C00028,East,Guwahati,LOC0267,B,2023-03-08,,4
+C00204,Delhi Retailer 0169,GT,Retailer,C00029,North,Delhi,LOC0268,C,2023-09-14,,3
+C00205,Chennai Retailer 0170,GT,Retailer,C00030,South,Chennai,LOC0269,A,2023-08-23,,7
+C00206,Ahmedabad Retailer 0171,GT,Retailer,C00031,West,Ahmedabad,LOC0270,B,2023-04-11,,7
+C00207,Guwahati Retailer 0172,GT,Retailer,C00032,East,Guwahati,LOC0271,C,2023-06-25,,2
+C00208,Delhi Retailer 0173,GT,Retailer,C00033,North,Delhi,LOC0272,A,2024-02-02,,7
+C00209,Chennai Retailer 0174,GT,Retailer,C00034,South,Chennai,LOC0273,A,2023-02-15,,7
+C00210,Ahmedabad Retailer 0175,GT,Retailer,C00035,West,Ahmedabad,LOC0274,B,2023-08-04,,2
+C00211,Guwahati Retailer 0176,GT,Retailer,C00001,East,Guwahati,LOC0275,B,2023-11-22,,5
+C00212,Delhi Retailer 0177,GT,Retailer,C00002,North,Delhi,LOC0276,B,2024-01-15,,3
+C00213,Chennai Retailer 0178,GT,Retailer,C00003,South,Chennai,LOC0277,C,2023-12-25,,4
+C00214,Ahmedabad Retailer 0179,GT,Retailer,C00004,West,Ahmedabad,LOC0278,C,2023-12-09,,7
+C00215,Guwahati Retailer 0180,GT,Retailer,C00005,East,Guwahati,LOC0279,C,2023-04-07,,4
+C00216,Delhi Retailer 0181,GT,Retailer,C00006,North,Delhi,LOC0280,C,2023-04-29,,4
+C00217,Chennai Retailer 0182,GT,Retailer,C00007,South,Chennai,LOC0281,C,2023-07-12,,5
+C00218,Ahmedabad Retailer 0183,GT,Retailer,C00008,West,Ahmedabad,LOC0282,C,2023-09-02,,2
+C00219,Guwahati Retailer 0184,GT,Retailer,C00009,East,Guwahati,LOC0283,B,2023-12-15,,2
+C00220,Delhi Retailer 0185,GT,Retailer,C00010,North,Delhi,LOC0284,C,2023-10-03,,5
+C00221,Chennai Retailer 0186,GT,Retailer,C00011,South,Chennai,LOC0285,C,2023-08-02,,2
+C00222,Ahmedabad Retailer 0187,GT,Retailer,C00012,West,Ahmedabad,LOC0286,C,2023-09-20,,3
+C00223,Guwahati Retailer 0188,GT,Retailer,C00013,East,Guwahati,LOC0287,C,2023-09-03,,2
+C00224,Delhi Retailer 0189,GT,Retailer,C00014,North,Delhi,LOC0288,C,2023-07-05,,4
+C00225,Chennai Retailer 0190,GT,Retailer,C00015,South,Chennai,LOC0289,C,2023-10-28,,5
+C00226,Ahmedabad Retailer 0191,GT,Retailer,C00016,West,Ahmedabad,LOC0290,A,2023-06-05,,3
+C00227,Guwahati Retailer 0192,GT,Retailer,C00017,East,Guwahati,LOC0291,C,2023-02-01,,7
+C00228,Delhi Retailer 0193,GT,Retailer,C00018,North,Delhi,LOC0292,C,2023-08-28,,3
+C00229,Chennai Retailer 0194,GT,Retailer,C00019,South,Chennai,LOC0293,C,2024-01-29,,2
+C00230,Ahmedabad Retailer 0195,GT,Retailer,C00020,West,Ahmedabad,LOC0294,C,2023-01-26,,3
+C00231,Guwahati Retailer 0196,GT,Retailer,C00021,East,Guwahati,LOC0295,B,2023-03-05,,4
+C00232,Delhi Retailer 0197,GT,Retailer,C00022,North,Delhi,LOC0296,C,2023-03-12,,4
+C00233,Chennai Retailer 0198,GT,Retailer,C00023,South,Chennai,LOC0297,C,2024-01-03,,3
+C00234,Ahmedabad Retailer 0199,GT,Retailer,C00024,West,Ahmedabad,LOC0298,C,2024-02-04,,7
+C00235,Guwahati Retailer 0200,GT,Retailer,C00025,East,Guwahati,LOC0299,A,2024-01-17,,3
+C00236,Delhi Retailer 0201,GT,Retailer,C00026,North,Delhi,LOC0300,A,2023-08-26,,4
+C00237,Chennai Retailer 0202,GT,Retailer,C00027,South,Chennai,LOC0301,C,2023-11-26,,2
+C00238,Ahmedabad Retailer 0203,GT,Retailer,C00028,West,Ahmedabad,LOC0302,C,2023-08-14,,7
+C00239,Guwahati Retailer 0204,GT,Retailer,C00029,East,Guwahati,LOC0303,C,2023-11-17,,5
+C00240,Delhi Retailer 0205,GT,Retailer,C00030,North,Delhi,LOC0304,B,2023-12-26,,5
+C00241,Chennai Retailer 0206,GT,Retailer,C00031,South,Chennai,LOC0305,B,2023-11-24,,7
+C00242,Ahmedabad Retailer 0207,GT,Retailer,C00032,West,Ahmedabad,LOC0306,B,2024-01-11,,7
+C00243,Guwahati Retailer 0208,GT,Retailer,C00033,East,Guwahati,LOC0307,B,2023-08-11,,7
+C00244,Delhi Retailer 0209,GT,Retailer,C00034,North,Delhi,LOC0308,C,2023-12-26,,3
+C00245,Chennai Retailer 0210,GT,Retailer,C00035,South,Chennai,LOC0309,B,2023-09-18,,3
+C00246,Ahmedabad Retailer 0211,GT,Retailer,C00001,West,Ahmedabad,LOC0310,C,2023-04-27,,4
+C00247,Guwahati Retailer 0212,GT,Retailer,C00002,East,Guwahati,LOC0311,B,2023-03-23,,4
+C00248,Delhi Retailer 0213,GT,Retailer,C00003,North,Delhi,LOC0312,B,2023-09-10,,2
+C00249,Chennai Retailer 0214,GT,Retailer,C00004,South,Chennai,LOC0313,A,2023-04-12,,3
+C00250,Ahmedabad Retailer 0215,GT,Retailer,C00005,West,Ahmedabad,LOC0314,C,2023-10-02,,2
+C00251,Guwahati Retailer 0216,GT,Retailer,C00006,East,Guwahati,LOC0315,C,2023-09-02,,5
+C00252,Delhi Retailer 0217,GT,Retailer,C00007,North,Delhi,LOC0316,B,2023-01-22,,2
+C00253,Chennai Retailer 0218,GT,Retailer,C00008,South,Chennai,LOC0317,C,2023-08-23,,3
+C00254,Ahmedabad Retailer 0219,GT,Retailer,C00009,West,Ahmedabad,LOC0318,C,2023-09-30,,3
+C00255,Guwahati Retailer 0220,GT,Retailer,C00010,East,Guwahati,LOC0319,C,2023-05-21,,2
+C00256,Delhi Retailer 0221,GT,Retailer,C00011,North,Delhi,LOC0320,A,2023-09-26,,2
+C00257,Chennai Retailer 0222,GT,Retailer,C00012,South,Chennai,LOC0321,C,2023-09-26,,2
+C00258,Ahmedabad Retailer 0223,GT,Retailer,C00013,West,Ahmedabad,LOC0322,C,2023-04-25,,2
+C00259,Guwahati Retailer 0224,GT,Retailer,C00014,East,Guwahati,LOC0323,C,2023-11-20,,7
+C00260,Delhi Retailer 0225,GT,Retailer,C00015,North,Delhi,LOC0324,B,2023-08-03,,4
+C00261,Chennai Retailer 0226,GT,Retailer,C00016,South,Chennai,LOC0325,A,2023-12-20,,5
+C00262,Ahmedabad Retailer 0227,GT,Retailer,C00017,West,Ahmedabad,LOC0326,B,2023-11-18,,2
+C00263,Guwahati Retailer 0228,GT,Retailer,C00018,East,Guwahati,LOC0327,C,2023-05-10,,4
+C00264,Delhi Retailer 0229,GT,Retailer,C00019,North,Delhi,LOC0328,C,2023-06-23,,3
+C00265,Chennai Retailer 0230,GT,Retailer,C00020,South,Chennai,LOC0329,C,2023-05-25,,4
+C00266,Ahmedabad Retailer 0231,GT,Retailer,C00021,West,Ahmedabad,LOC0330,C,2023-06-04,,3
+C00267,Guwahati Retailer 0232,GT,Retailer,C00022,East,Guwahati,LOC0331,C,2023-04-22,,7
+C00268,Delhi Retailer 0233,GT,Retailer,C00023,North,Delhi,LOC0332,C,2023-10-12,,2
+C00269,Chennai Retailer 0234,GT,Retailer,C00024,South,Chennai,LOC0333,C,2023-10-01,,2
+C00270,Ahmedabad Retailer 0235,GT,Retailer,C00025,West,Ahmedabad,LOC0334,C,2023-06-14,,5
+C00271,Guwahati Retailer 0236,GT,Retailer,C00026,East,Guwahati,LOC0335,,2023-02-02,,7
+C00272,Delhi Retailer 0237,GT,Retailer,C00027,North,Delhi,LOC0336,B,2023-08-20,,3
+C00273,Chennai Retailer 0238,GT,Retailer,C00028,South,Chennai,LOC0337,B,2023-10-21,,3
+C00274,Ahmedabad Retailer 0239,GT,Retailer,C00029,West,Ahmedabad,LOC0338,B,2023-06-18,,4
+C00275,Guwahati Retailer 0240,GT,Retailer,C00030,East,Guwahati,LOC0339,B,2023-05-08,,7
+C00276,Delhi Retailer 0241,GT,Retailer,C00031,North,Delhi,LOC0340,C,2023-05-22,,4
+C00277,Chennai Retailer 0242,GT,Retailer,C00032,South,Chennai,LOC0341,C,2023-10-31,,2
+C00278,Ahmedabad Retailer 0243,GT,Retailer,C00033,West,Ahmedabad,LOC0342,C,2023-04-15,,7
+C00279,Guwahati Retailer 0244,GT,Retailer,C00034,East,Guwahati,LOC0343,C,2023-03-03,,3
+C00280,Delhi Retailer 0245,GT,Retailer,C00035,North,Delhi,LOC0344,C,2023-01-26,,3
+C00281,Chennai Retailer 0246,GT,Retailer,C00001,South,Chennai,LOC0345,C,2023-09-09,,2
+C00282,Ahmedabad Retailer 0247,GT,Retailer,C00002,West,Ahmedabad,LOC0346,B,2023-06-29,,5
+C00283,Guwahati Retailer 0248,GT,Retailer,C00003,East,Guwahati,LOC0347,C,2023-07-06,,3
+C00284,Delhi Retailer 0249,GT,Retailer,C00004,North,Delhi,LOC0348,B,2023-07-24,,4
+C00285,Chennai Retailer 0250,GT,Retailer,C00005,South,Chennai,LOC0349,A,2023-12-17,,3
+C00286,Ahmedabad Retailer 0251,GT,Retailer,C00006,West,Ahmedabad,LOC0350,C,2023-05-16,,7
+C00287,Guwahati Retailer 0252,GT,Retailer,C00007,East,Guwahati,LOC0351,B,2023-06-13,,7
+C00288,Delhi Retailer 0253,GT,Retailer,C00008,North,Delhi,LOC0352,C,2023-11-08,,3
+C00289,Chennai Retailer 0254,GT,Retailer,C00009,South,Chennai,LOC0353,A,2023-02-28,,5
+C00290,Ahmedabad Retailer 0255,GT,Retailer,C00010,West,Ahmedabad,LOC0354,B,2023-12-11,,4
+C00291,Guwahati Retailer 0256,GT,Retailer,C00011,East,Guwahati,LOC0355,C,2023-06-30,,7
+C00292,Delhi Retailer 0257,GT,Retailer,C00012,North,Delhi,LOC0356,A,2023-07-31,,5
+C00293,Chennai Retailer 0258,GT,Retailer,C00013,South,Chennai,LOC0357,A,2023-04-17,,3
+C00294,Ahmedabad Retailer 0259,GT,Retailer,C00014,West,Ahmedabad,LOC0358,A,2023-07-10,,3
+C00295,Guwahati Retailer 0260,GT,Retailer,C00015,East,Guwahati,LOC0359,B,2023-10-03,,4
+C00296,Delhi Retailer 0261,GT,Retailer,C00016,North,Delhi,LOC0360,C,2024-01-15,,7
+C00297,Chennai Retailer 0262,GT,Retailer,C00017,South,Chennai,LOC0361,C,2023-09-14,,2
+C00298,Ahmedabad Retailer 0263,GT,Retailer,C00018,West,Ahmedabad,LOC0362,C,2023-01-19,,4
+C00299,Guwahati Retailer 0264,GT,Retailer,C00019,East,Guwahati,LOC0363,B,2024-01-05,,3
+C00300,Delhi Retailer 0265,GT,Retailer,C00020,North,Delhi,LOC0364,C,2023-02-11,,3
+C00301,Chennai Retailer 0266,GT,Retailer,C00021,South,Chennai,LOC0365,C,2023-12-20,,7
+C00302,Ahmedabad Retailer 0267,GT,Retailer,C00022,West,Ahmedabad,LOC0366,B,2023-02-18,,5
+C00303,Guwahati Retailer 0268,GT,Retailer,C00023,East,Guwahati,LOC0367,B,2024-01-29,,4
+C00304,Delhi Retailer 0269,GT,Retailer,C00024,North,Delhi,LOC0368,A,2023-09-17,,2
+C00305,Chennai Retailer 0270,GT,Retailer,C00025,South,Chennai,LOC0369,B,2023-02-11,,2
+C00306,Ahmedabad Retailer 0271,GT,Retailer,C00026,West,Ahmedabad,LOC0370,A,2024-01-12,,7
+C00307,Guwahati Retailer 0272,GT,Retailer,C00027,East,Guwahati,LOC0371,B,2023-11-19,,3
+C00308,Delhi Retailer 0273,GT,Retailer,C00028,North,Delhi,LOC0372,C,2023-10-25,,5
+C00309,Chennai Retailer 0274,GT,Retailer,C00029,South,Chennai,LOC0373,B,2023-03-10,,4
+C00310,Ahmedabad Retailer 0275,GT,Retailer,C00030,West,Ahmedabad,LOC0374,C,2023-07-09,,7
+C00311,Guwahati Retailer 0276,GT,Retailer,C00031,East,Guwahati,LOC0375,C,2023-10-31,,2
+C00312,Delhi Retailer 0277,GT,Retailer,C00032,North,Delhi,LOC0376,B,2023-07-01,,7
+C00313,Chennai Retailer 0278,GT,Retailer,C00033,South,Chennai,LOC0377,C,2023-09-18,,4
+C00314,Ahmedabad Retailer 0279,GT,Retailer,C00034,West,Ahmedabad,LOC0378,C,2023-02-19,,4
+C00315,Guwahati Retailer 0280,GT,Retailer,C00035,East,Guwahati,LOC0379,,2023-02-15,,5
+C00316,Delhi Retailer 0281,GT,Retailer,C00001,North,Delhi,LOC0380,C,2023-09-18,,3
+C00317,Chennai Retailer 0282,GT,Retailer,C00002,South,Chennai,LOC0381,B,2023-03-07,,2
+C00318,Ahmedabad Retailer 0283,GT,Retailer,C00003,West,Ahmedabad,LOC0382,B,2023-08-02,,7
+C00319,Guwahati Retailer 0284,GT,Retailer,C00004,East,Guwahati,LOC0383,B,2023-10-31,,2
+C00320,Delhi Retailer 0285,GT,Retailer,C00005,North,Delhi,LOC0384,B,2023-08-06,,4
+C00321,Chennai Retailer 0286,GT,Retailer,C00006,South,Chennai,LOC0385,C,2023-12-11,,7
+C00322,Ahmedabad Retailer 0287,GT,Retailer,C00007,West,Ahmedabad,LOC0386,C,2023-06-20,,4
+C00323,Guwahati Retailer 0288,GT,Retailer,C00008,East,Guwahati,LOC0387,C,2023-10-30,,5
+C00324,Delhi Retailer 0289,GT,Retailer,C00009,North,Delhi,LOC0388,B,2023-12-27,,2
+C00325,Chennai Retailer 0290,GT,Retailer,C00010,South,Chennai,LOC0389,C,2023-07-14,,7
+C00326,Ahmedabad Retailer 0291,GT,Retailer,C00011,West,Ahmedabad,LOC0390,C,2023-03-06,,2
+C00327,Guwahati Retailer 0292,GT,Retailer,C00012,East,Guwahati,LOC0391,C,2023-06-16,,7
+C00328,Delhi Retailer 0293,GT,Retailer,C00013,North,Delhi,LOC0392,C,2023-06-04,,7
+C00329,Chennai Retailer 0294,GT,Retailer,C00014,South,Chennai,LOC0393,C,2023-05-20,,2
+C00330,Ahmedabad Retailer 0295,GT,Retailer,C00015,West,Ahmedabad,LOC0394,A,2023-05-06,,7
+C00331,Guwahati Retailer 0296,GT,Retailer,C00016,East,Guwahati,LOC0395,C,2023-05-14,,3
+C00332,Delhi Retailer 0297,GT,Retailer,C00017,North,Delhi,LOC0396,B,2023-10-15,,4
+C00333,Chennai Retailer 0298,GT,Retailer,C00018,South,Chennai,LOC0397,C,2023-04-07,,4
+C00334,Ahmedabad Retailer 0299,GT,Retailer,C00019,West,Ahmedabad,LOC0398,C,2023-08-10,,7
+C00335,Guwahati Retailer 0300,GT,Retailer,C00020,East,Guwahati,LOC0399,B,2023-12-29,,7
+C00336,Delhi Retailer 0301,GT,Retailer,C00021,North,Delhi,LOC0400,C,2023-04-03,,3
+C00337,Chennai Retailer 0302,GT,Retailer,C00022,South,Chennai,LOC0401,C,2023-07-30,,2
+C00338,Ahmedabad Retailer 0303,GT,Retailer,C00023,West,Ahmedabad,LOC0402,C,2023-12-24,,7
+C00339,Guwahati Retailer 0304,GT,Retailer,C00024,East,Guwahati,LOC0403,B,2024-01-03,,2
+C00340,Delhi Retailer 0305,GT,Retailer,C00025,North,Delhi,LOC0404,B,2023-07-23,,7
+C00341,Chennai Retailer 0306,GT,Retailer,C00026,South,Chennai,LOC0405,A,2023-05-10,,7
+C00342,Ahmedabad Retailer 0307,GT,Retailer,C00027,West,Ahmedabad,LOC0406,B,2023-05-27,,2
+C00343,Guwahati Retailer 0308,GT,Retailer,C00028,East,Guwahati,LOC0407,A,2023-09-27,,2
+C00344,Delhi Retailer 0309,GT,Retailer,C00029,North,Delhi,LOC0408,A,2024-01-08,,2
+C00345,Chennai Retailer 0310,GT,Retailer,C00030,South,Chennai,LOC0409,B,2023-07-23,,2
+C00346,Ahmedabad Retailer 0311,GT,Retailer,C00031,West,Ahmedabad,LOC0410,A,2023-04-15,,5
+C00347,Guwahati Retailer 0312,GT,Retailer,C00032,East,Guwahati,LOC0411,C,2023-09-15,,7
+C00348,Delhi Retailer 0313,GT,Retailer,C00033,North,Delhi,LOC0412,B,2023-07-11,,4
+C00349,Chennai Retailer 0314,GT,Retailer,C00034,South,Chennai,LOC0413,C,2023-12-17,,2
+C00350,Ahmedabad Retailer 0315,GT,Retailer,C00035,West,Ahmedabad,LOC0414,C,2023-10-24,,3
+C00351,Guwahati Retailer 0316,GT,Retailer,C00001,East,Guwahati,LOC0415,B,2023-08-01,,3
+C00352,Delhi Retailer 0317,GT,Retailer,C00002,North,Delhi,LOC0416,C,2023-11-28,,4
+C00353,Chennai Retailer 0318,GT,Retailer,C00003,South,Chennai,LOC0417,B,2023-08-13,,4
+C00354,Ahmedabad Retailer 0319,GT,Retailer,C00004,West,,LOC0418,B,2023-03-29,,4
+C00355,Guwahati Retailer 0320,GT,Retailer,C00005,East,Guwahati,LOC0419,C,2023-08-20,,3
+C00356,Delhi Retailer 0321,GT,Retailer,C00006,North,Delhi,LOC0420,B,2023-08-01,,5
+C00357,Chennai Retailer 0322,GT,Retailer,C00007,South,Chennai,LOC0421,C,2024-01-07,,5
+C00358,Ahmedabad Retailer 0323,GT,Retailer,C00008,West,Ahmedabad,LOC0422,C,2023-06-23,,2
+C00359,Guwahati Retailer 0324,GT,Retailer,C00009,East,Guwahati,LOC0423,B,2023-07-31,,4
+C00360,Delhi Retailer 0325,GT,Retailer,C00010,North,Delhi,LOC0424,B,2023-10-18,,7
+C00361,Chennai Retailer 0326,GT,Retailer,C00011,South,Chennai,LOC0425,B,2023-06-12,,5
+C00362,Ahmedabad Retailer 0327,GT,Retailer,C00012,West,Ahmedabad,LOC0426,C,2023-07-31,,7
+C00363,Guwahati Retailer 0328,GT,Retailer,C00013,East,Guwahati,LOC0427,C,2023-10-26,,7
+C00364,Delhi Retailer 0329,GT,Retailer,C00014,North,Delhi,LOC0428,B,2023-04-20,,4
+C00365,Chennai Retailer 0330,GT,Retailer,C00015,South,Chennai,LOC0429,B,2023-01-19,,3
+C00366,Ahmedabad Retailer 0331,GT,Retailer,C00016,West,Ahmedabad,LOC0430,C,2023-09-24,,5
+C00367,Guwahati Retailer 0332,GT,Retailer,C00017,East,Guwahati,LOC0431,C,2023-12-05,,3
+C00368,Delhi Retailer 0333,GT,Retailer,C00018,North,Delhi,LOC0432,B,2023-01-31,,2
+C00369,Chennai Retailer 0334,GT,Retailer,C00019,South,Chennai,LOC0433,A,2023-09-04,,5
+C00370,Ahmedabad Retailer 0335,GT,Retailer,C00020,West,Ahmedabad,LOC0434,C,2023-08-24,,7
+C00371,Guwahati Retailer 0336,GT,Retailer,C00021,East,Guwahati,LOC0435,C,2023-03-13,,7
+C00372,Delhi Retailer 0337,GT,Retailer,C00022,North,Delhi,LOC0436,C,2023-01-10,,4
+C00373,Chennai Retailer 0338,GT,Retailer,C00023,South,Chennai,LOC0437,C,2023-01-11,,7
+C00374,Ahmedabad Retailer 0339,GT,Retailer,C00024,West,Ahmedabad,LOC0438,C,2023-11-22,,7
+C00375,Guwahati Retailer 0340,GT,Retailer,C00025,East,Guwahati,LOC0439,C,2023-03-01,,3
+C00376,Delhi Retailer 0341,GT,Retailer,C00026,North,Delhi,LOC0440,C,2023-07-31,,3
+C00377,Chennai Retailer 0342,GT,Retailer,C00027,South,Chennai,LOC0441,C,2024-01-22,,4
+C00378,Ahmedabad Retailer 0343,GT,Retailer,C00028,West,Ahmedabad,LOC0442,C,2024-01-23,,7
+C00379,Guwahati Retailer 0344,GT,Retailer,C00029,East,Guwahati,LOC0443,C,2023-02-11,,5
+C00380,Delhi Retailer 0345,GT,Retailer,C00030,North,Delhi,LOC0444,A,2024-01-18,,7
+C00381,Chennai Retailer 0346,GT,Retailer,C00031,South,Chennai,LOC0445,B,2023-03-31,,3
+C00382,Ahmedabad Retailer 0347,GT,Retailer,C00032,West,Ahmedabad,LOC0446,C,2023-06-19,,7
+C00383,Guwahati Retailer 0348,GT,Retailer,C00033,East,Guwahati,LOC0447,B,2023-01-21,,2
+C00384,Delhi Retailer 0349,GT,Retailer,C00034,North,Delhi,LOC0448,B,2023-03-19,,5
+C00385,Chennai Retailer 0350,GT,Retailer,C00035,South,Chennai,LOC0449,B,2023-08-16,,4
+C00386,Ahmedabad Retailer 0351,GT,Retailer,C00001,West,Ahmedabad,LOC0450,C,2023-07-19,,2
+C00387,Guwahati Retailer 0352,GT,Retailer,C00002,East,Guwahati,LOC0451,C,2023-04-30,,2
+C00388,Delhi Retailer 0353,GT,Retailer,C00003,North,Delhi,LOC0452,B,2023-11-19,,2
+C00389,Chennai Retailer 0354,GT,Retailer,C00004,South,Chennai,LOC0453,B,2023-08-13,,2
+C00390,Ahmedabad Retailer 0355,GT,Retailer,C00005,West,Ahmedabad,LOC0454,C,2024-01-17,,7
+C00391,Guwahati Retailer 0356,GT,Retailer,C00006,East,Guwahati,LOC0455,C,2023-03-28,,2
+C00392,Delhi Retailer 0357,GT,Retailer,C00007,North,Delhi,LOC0456,C,2023-10-02,,4
+C00393,Chennai Retailer 0358,GT,Retailer,C00008,South,Chennai,LOC0457,C,2023-10-22,,7
+C00394,Ahmedabad Retailer 0359,GT,Retailer,C00009,West,Ahmedabad,LOC0458,A,2023-05-01,,2
+C00395,Guwahati Retailer 0360,GT,Retailer,C00010,East,Guwahati,LOC0459,C,2023-11-20,,7
+C00396,Delhi Retailer 0361,GT,Retailer,C00011,North,Delhi,LOC0460,B,2023-07-23,,2
+C00397,Chennai Retailer 0362,GT,Retailer,C00012,South,Chennai,LOC0461,B,2023-12-10,,7
+C00398,Ahmedabad Retailer 0363,GT,Retailer,C00013,West,Ahmedabad,LOC0462,C,2023-12-01,,4
+C00399,Guwahati Retailer 0364,GT,Retailer,C00014,East,Guwahati,LOC0463,C,2023-07-10,,3
+C00400,Delhi Retailer 0365,GT,Retailer,C00015,North,Delhi,LOC0464,B,2023-12-18,,7
+C00401,Chennai Retailer 0366,GT,Retailer,C00016,South,Chennai,LOC0465,B,2024-01-11,,4
+C00402,Ahmedabad Retailer 0367,GT,Retailer,C00017,West,Ahmedabad,LOC0466,A,2023-07-24,,3
+C00403,Guwahati Retailer 0368,GT,Retailer,C00018,East,Guwahati,LOC0467,C,2023-05-15,,4
+C00404,Delhi Retailer 0369,GT,Retailer,C00019,North,Delhi,LOC0468,B,2023-10-31,,7
+C00405,Chennai Retailer 0370,GT,Retailer,C00020,South,Chennai,LOC0469,C,2023-07-12,,4
+C00406,Ahmedabad Retailer 0371,GT,Retailer,C00021,West,Ahmedabad,LOC0470,A,2023-04-22,,2
+C00407,Guwahati Retailer 0372,GT,Retailer,C00022,East,Guwahati,LOC0471,B,2023-08-28,,2
+C00408,Delhi Retailer 0373,GT,Retailer,C00023,North,Delhi,LOC0472,C,2023-12-07,,7
+C00409,Chennai Retailer 0374,GT,Retailer,C00024,South,Chennai,LOC0473,B,2023-12-13,,5
+C00410,Ahmedabad Retailer 0375,GT,Retailer,C00025,West,Ahmedabad,LOC0474,C,2023-06-29,,3
+C00411,Guwahati Retailer 0376,GT,Retailer,C00026,East,Guwahati,LOC0475,A,2023-09-03,,3
+C00412,Delhi Retailer 0377,GT,Retailer,C00027,North,Delhi,LOC0476,C,2024-01-15,,7
+C00413,Chennai Retailer 0378,GT,Retailer,C00028,South,Chennai,LOC0477,B,2024-01-10,,5
+C00414,Ahmedabad Retailer 0379,GT,Retailer,C00029,West,Ahmedabad,LOC0478,C,2023-03-10,,4
+C00415,Guwahati Retailer 0380,GT,Retailer,C00030,East,Guwahati,LOC0479,C,2023-08-27,,4
+C00416,Delhi Retailer 0381,GT,Retailer,C00031,North,Delhi,LOC0480,C,2023-01-22,,7
+C00417,Chennai Retailer 0382,GT,Retailer,C00032,South,Chennai,LOC0481,B,2023-01-19,,5
+C00418,Ahmedabad Retailer 0383,GT,Retailer,C00033,West,Ahmedabad,LOC0482,B,2023-02-18,,2
+C00419,Guwahati Retailer 0384,GT,Retailer,C00034,East,Guwahati,LOC0483,B,2023-11-16,,3
+C00420,Delhi Retailer 0385,GT,Retailer,C00035,North,Delhi,LOC0484,C,2023-02-21,,5
+C00421,Chennai Retailer 0386,GT,Retailer,C00001,South,Chennai,LOC0485,B,2023-06-08,,5
+C00422,Ahmedabad Retailer 0387,GT,Retailer,C00002,West,Ahmedabad,LOC0486,C,2023-02-22,,4
+C00423,Guwahati Retailer 0388,GT,Retailer,C00003,East,Guwahati,LOC0487,A,2023-06-25,,3
+C00424,Delhi Retailer 0389,GT,Retailer,C00004,North,Delhi,LOC0488,A,2023-09-16,,5
+C00425,Chennai Retailer 0390,GT,Retailer,C00005,South,Chennai,LOC0489,C,2023-02-23,,2
+C00426,Ahmedabad Retailer 0391,GT,Retailer,C00006,West,Ahmedabad,LOC0490,B,2023-11-13,,4
+C00427,Guwahati Retailer 0392,GT,Retailer,C00007,East,Guwahati,LOC0491,B,2023-12-11,,2
+C00428,Delhi Retailer 0393,GT,Retailer,C00008,North,Delhi,LOC0492,C,2023-01-21,,5
+C00429,Chennai Retailer 0394,GT,Retailer,C00009,South,Chennai,LOC0493,B,2023-04-18,,5
+C00430,Ahmedabad Retailer 0395,GT,Retailer,C00010,West,Ahmedabad,LOC0494,B,2023-12-10,,4
+C00431,Guwahati Retailer 0396,GT,Retailer,C00011,East,Guwahati,LOC0495,C,2023-06-17,,7
+C00432,Delhi Retailer 0397,GT,Retailer,C00012,North,Delhi,LOC0496,C,2023-05-12,,4
+C00433,Chennai Retailer 0398,GT,Retailer,C00013,South,Chennai,LOC0497,C,2023-05-18,,4
+C00434,Ahmedabad Retailer 0399,GT,Retailer,C00014,West,Ahmedabad,LOC0498,B,2023-10-09,,7
+C00435,Guwahati Retailer 0400,GT,Retailer,C00015,East,Guwahati,LOC0499,B,2023-12-25,,3
+C00436,Delhi Retailer 0401,GT,Retailer,C00016,North,Delhi,LOC0500,B,2023-10-20,,4
+C00437,Chennai Retailer 0402,GT,Retailer,C00017,South,Chennai,LOC0501,C,2023-04-18,,4
+C00438,Ahmedabad Retailer 0403,GT,Retailer,C00018,West,Ahmedabad,LOC0502,B,2023-10-16,,3
+C00439,Guwahati Retailer 0404,GT,Retailer,C00019,East,Guwahati,LOC0503,C,2023-05-15,,5
+C00440,Delhi Retailer 0405,GT,Retailer,C00020,North,Delhi,LOC0504,B,2023-11-20,,7
+C00441,Chennai Retailer 0406,GT,Retailer,C00021,South,Chennai,LOC0505,B,2023-09-05,,4
+C00442,Ahmedabad Retailer 0407,GT,Retailer,C00022,West,Ahmedabad,LOC0506,C,2023-05-03,,3
+C00443,Guwahati Retailer 0408,GT,Retailer,C00023,East,Guwahati,LOC0507,B,2023-03-14,,2
+C00444,Delhi Retailer 0409,GT,Retailer,C00024,North,Delhi,LOC0508,C,2024-01-26,,5
+C00445,Chennai Retailer 0410,GT,Retailer,C00025,South,Chennai,LOC0509,C,2023-06-12,,7
+C00446,Ahmedabad Retailer 0411,GT,Retailer,C00026,West,Ahmedabad,LOC0510,C,2023-08-18,,4
+C00447,Guwahati Retailer 0412,GT,Retailer,C00027,East,Guwahati,LOC0511,B,2024-01-20,,5
+C00448,Delhi Retailer 0413,GT,Retailer,C00028,North,Delhi,LOC0512,B,2023-06-26,,5
+C00449,Chennai Retailer 0414,GT,Retailer,C00029,South,Chennai,LOC0513,A,2023-07-07,,7
+C00450,Ahmedabad Retailer 0415,GT,Retailer,C00030,West,Ahmedabad,LOC0514,B,2023-01-02,,3
+C00451,Guwahati Retailer 0416,GT,Retailer,C00031,East,Guwahati,LOC0515,B,2023-03-19,,3
+C00452,Delhi Retailer 0417,GT,Retailer,C00032,North,Delhi,LOC0516,B,2023-06-19,,3
+C00453,Chennai Retailer 0418,GT,Retailer,C00033,South,Chennai,LOC0517,A,2023-02-13,,4
+C00454,Ahmedabad Retailer 0419,GT,Retailer,C00034,West,Ahmedabad,LOC0518,A,2023-10-24,,4
+C00455,Guwahati Retailer 0420,GT,Retailer,C00035,East,Guwahati,LOC0519,C,2023-06-24,,3
+C00456,Delhi Retailer 0421,GT,Retailer,C00001,North,Delhi,LOC0520,C,2023-09-04,,4
+C00457,Chennai Retailer 0422,GT,Retailer,C00002,South,Chennai,LOC0521,C,2023-10-19,,4
+C00458,Ahmedabad Retailer 0423,GT,Retailer,C00003,West,Ahmedabad,LOC0522,C,2023-12-29,,5
+C00459,Guwahati Retailer 0424,GT,Retailer,C00004,East,Guwahati,LOC0523,C,2023-07-29,,3
+C00460,Delhi Retailer 0425,GT,Retailer,C00005,North,Delhi,LOC0524,B,2023-08-16,,3
+C00461,Chennai Retailer 0426,GT,Retailer,C00006,South,Chennai,LOC0525,A,2023-07-26,,5
+C00462,Ahmedabad Retailer 0427,GT,Retailer,C00007,West,Ahmedabad,LOC0526,B,2023-02-25,,5
+C00463,Guwahati Retailer 0428,GT,Retailer,C00008,East,Guwahati,LOC0527,B,2023-04-09,,3
+C00464,Delhi Retailer 0429,GT,Retailer,C00009,North,Delhi,LOC0528,C,2023-04-14,,5
+C00465,Chennai Retailer 0430,GT,Retailer,C00010,South,Chennai,LOC0529,C,2023-04-09,,3
+C00466,Ahmedabad Retailer 0431,GT,Retailer,C00011,West,Ahmedabad,LOC0530,C,2023-10-11,,2
+C00467,Guwahati Retailer 0432,GT,Retailer,C00012,East,Guwahati,LOC0531,A,2023-07-02,,3
+C00468,Delhi Retailer 0433,GT,Retailer,C00013,North,Delhi,LOC0532,C,2024-02-01,,5
+C00469,Chennai Retailer 0434,GT,Retailer,C00014,South,Chennai,LOC0533,C,2023-01-18,,3
+C00470,Ahmedabad Retailer 0435,GT,Retailer,C00015,West,Ahmedabad,LOC0534,A,2023-07-11,,3
+C00471,Guwahati Retailer 0436,GT,Retailer,C00016,East,Guwahati,LOC0535,B,2023-07-01,,4
+C00472,Delhi Retailer 0437,GT,Retailer,C00017,North,Delhi,LOC0536,B,2023-06-18,,4
+C00473,Chennai Retailer 0438,GT,Retailer,C00018,South,Chennai,LOC0537,A,2023-07-19,,2
+C00474,Ahmedabad Retailer 0439,GT,Retailer,C00019,West,Ahmedabad,LOC0538,B,2023-06-25,,5
+C00475,Guwahati Retailer 0440,GT,Retailer,C00020,East,Guwahati,LOC0539,C,2023-04-19,,3
+C00476,Delhi Retailer 0441,GT,Retailer,C00021,North,Delhi,LOC0540,C,2023-08-02,,4
+C00477,Chennai Retailer 0442,GT,Retailer,C00022,South,Chennai,LOC0541,C,2023-12-12,,3
+C00478,Ahmedabad Retailer 0443,GT,Retailer,C00023,West,Ahmedabad,LOC0542,C,2024-01-18,,3
+C00479,Guwahati Retailer 0444,GT,Retailer,C00024,East,Guwahati,LOC0543,B,2023-12-21,,3
+C00480,Delhi Retailer 0445,GT,Retailer,C00025,North,Delhi,LOC0544,A,2023-11-04,,5
+C00481,Chennai Retailer 0446,GT,Retailer,C00026,South,Chennai,LOC0545,A,2023-06-15,,4
+C00482,Ahmedabad Retailer 0447,GT,Retailer,C00027,West,Ahmedabad,LOC0546,A,2023-03-29,,4
+C00483,Guwahati Retailer 0448,GT,Retailer,C00028,East,Guwahati,LOC0547,B,2023-10-09,,4
+C00484,Delhi Retailer 0449,GT,Retailer,C00029,North,Delhi,LOC0548,C,2023-05-16,,4
+C00485,Chennai Retailer 0450,GT,Retailer,C00030,South,Chennai,LOC0549,C,2023-01-24,,5
+C00486,Ahmedabad Retailer 0451,GT,Retailer,C00031,West,Ahmedabad,LOC0550,C,2023-09-02,,7
+C00487,Guwahati Retailer 0452,GT,Retailer,C00032,East,Guwahati,LOC0551,B,2023-12-04,,5
+C00488,Delhi Retailer 0453,GT,Retailer,C00033,North,Delhi,LOC0552,A,2023-02-24,,2
+C00489,Chennai Retailer 0454,GT,Retailer,C00034,South,Chennai,LOC0553,B,2023-08-12,,2
+C00490,Ahmedabad Retailer 0455,GT,Retailer,C00035,West,Ahmedabad,LOC0554,C,2023-01-30,,7
+C00491,Guwahati Retailer 0456,GT,Retailer,C00001,East,Guwahati,LOC0555,C,2023-09-12,,4
+C00492,Delhi Retailer 0457,GT,Retailer,C00002,North,Delhi,LOC0556,B,2023-05-15,,2
+C00493,Chennai Retailer 0458,GT,Retailer,C00003,South,Chennai,LOC0557,C,2023-01-27,,2
+C00494,Ahmedabad Retailer 0459,GT,Retailer,C00004,West,Ahmedabad,LOC0558,B,2023-07-04,,4
+C00495,Guwahati Retailer 0460,GT,Retailer,C00005,East,Guwahati,LOC0559,C,2023-03-16,,7
+C00496,Delhi Retailer 0461,GT,Retailer,C00006,North,Delhi,LOC0560,C,2023-09-17,,2
+C00497,Chennai Retailer 0462,GT,Retailer,C00007,South,Chennai,LOC0561,B,2023-01-07,,2
+C00498,Ahmedabad Retailer 0463,GT,Retailer,C00008,West,Ahmedabad,LOC0562,C,2024-02-03,,5
+C00499,Guwahati Retailer 0464,GT,Retailer,C00009,East,Guwahati,LOC0563,B,2023-07-01,,7
+C00500,Delhi Retailer 0465,GT,Retailer,C00010,North,Delhi,LOC0564,C,2023-10-14,,2
+C00501,Chennai Retailer 0466,GT,Retailer,C00011,South,Chennai,LOC0565,B,2024-01-14,,4
+C00502,Ahmedabad Retailer 0467,GT,Retailer,C00012,West,Ahmedabad,LOC0566,C,2023-02-19,,7
+C00503,Guwahati Retailer 0468,GT,Retailer,C00013,East,Guwahati,LOC0567,B,2023-10-21,,2
+C00504,Delhi Retailer 0469,GT,Retailer,C00014,North,Delhi,LOC0568,B,2023-09-15,,2
+C00505,Chennai Retailer 0470,GT,Retailer,C00015,South,Chennai,LOC0569,C,2023-05-13,,7
+C00506,Ahmedabad Retailer 0471,GT,Retailer,C00016,West,Ahmedabad,LOC0570,C,2023-11-28,,3
+C00507,Guwahati Retailer 0472,GT,Retailer,C00017,East,Guwahati,LOC0571,C,2023-06-23,,3
+C00508,Delhi Retailer 0473,GT,Retailer,C00018,North,Delhi,LOC0572,A,2023-09-17,,4
+C00509,Chennai Retailer 0474,GT,Retailer,C00019,South,Chennai,LOC0573,B,2023-10-26,,4
+C00510,Ahmedabad Retailer 0475,GT,Retailer,C00020,West,Ahmedabad,LOC0574,B,2023-10-19,,7
+C00511,Guwahati Retailer 0476,GT,Retailer,C00021,East,Guwahati,LOC0575,B,2023-10-25,,3
+C00512,Delhi Retailer 0477,GT,Retailer,C00022,North,,LOC0576,A,2023-05-10,,3
+C00513,Chennai Retailer 0478,GT,Retailer,C00023,South,Chennai,LOC0577,B,2023-05-18,,2
+C00514,Ahmedabad Retailer 0479,GT,Retailer,C00024,West,Ahmedabad,LOC0578,B,2023-07-09,,7
+C00515,Guwahati Retailer 0480,GT,Retailer,C00025,East,Guwahati,LOC0579,A,2023-04-30,,2
+C00516,Delhi Retailer 0481,GT,Retailer,C00026,North,Delhi,LOC0580,B,2023-02-13,,5
+C00517,Chennai Retailer 0482,GT,Retailer,C00027,South,Chennai,LOC0581,C,2023-01-21,,2
+C00518,Ahmedabad Retailer 0483,GT,Retailer,C00028,West,Ahmedabad,LOC0582,B,2023-12-07,,4
+C00519,Guwahati Retailer 0484,GT,Retailer,C00029,East,Guwahati,LOC0583,B,2023-03-16,,3
+C00520,Delhi Retailer 0485,GT,Retailer,C00030,North,Delhi,LOC0584,C,2023-09-26,,3
+C00521,Chennai Retailer 0486,GT,Retailer,C00031,South,Chennai,LOC0585,B,2024-02-03,,5
+C00522,Ahmedabad Retailer 0487,GT,Retailer,C00032,West,Ahmedabad,LOC0586,C,2023-03-01,,4
+C00523,Guwahati Retailer 0488,GT,Retailer,C00033,East,Guwahati,LOC0587,C,2023-03-17,,4
+C00524,Delhi Retailer 0489,GT,Retailer,C00034,North,Delhi,LOC0588,B,2023-06-17,,4
+C00525,Chennai Retailer 0490,GT,Retailer,C00035,South,Chennai,LOC0589,C,2023-07-30,,7
+C00526,Ahmedabad Retailer 0491,GT,Retailer,C00001,West,Ahmedabad,LOC0590,C,2023-03-05,,5
+C00527,Guwahati Retailer 0492,GT,Retailer,C00002,East,Guwahati,LOC0591,B,2023-08-31,,7
+C00528,Delhi Retailer 0493,GT,Retailer,C00003,North,Delhi,LOC0592,A,2023-10-28,,4
+C00529,Chennai Retailer 0494,GT,Retailer,C00004,South,Chennai,LOC0593,C,2023-08-03,,3
+C00530,Ahmedabad Retailer 0495,GT,Retailer,C00005,West,Ahmedabad,LOC0594,B,2023-07-28,,4
+C00531,Guwahati Retailer 0496,GT,Retailer,C00006,East,Guwahati,LOC0595,A,2023-06-12,,5
+C00532,Delhi Retailer 0497,GT,Retailer,C00007,North,Delhi,LOC0596,C,2023-07-13,,4
+C00533,Chennai Retailer 0498,GT,Retailer,C00008,South,Chennai,LOC0597,B,2023-03-08,,4
+C00534,Ahmedabad Retailer 0499,GT,Retailer,C00009,West,Ahmedabad,LOC0598,B,2023-06-07,,5
+C00535,Guwahati Retailer 0500,GT,Retailer,C00010,East,Guwahati,LOC0599,C,2023-01-08,,2
+C00536,Delhi Retailer 0501,GT,Retailer,C00011,North,Delhi,LOC0600,A,2023-10-29,,5
+C00537,Chennai Retailer 0502,GT,Retailer,C00012,South,Chennai,LOC0601,B,2023-07-30,,7
+C00538,Ahmedabad Retailer 0503,GT,Retailer,C00013,West,,LOC0602,B,2023-08-12,,2
+C00539,Guwahati Retailer 0504,GT,Retailer,C00014,East,Guwahati,LOC0603,A,2023-04-29,,3
+C00540,Delhi Retailer 0505,GT,Retailer,C00015,North,Delhi,LOC0604,A,2023-02-24,,4
+C00541,Chennai Retailer 0506,GT,Retailer,C00016,South,Chennai,LOC0605,C,2023-03-11,,7
+C00542,Ahmedabad Retailer 0507,GT,Retailer,C00017,West,Ahmedabad,LOC0606,C,2023-01-12,,3
+C00543,Guwahati Retailer 0508,GT,Retailer,C00018,East,Guwahati,LOC0607,B,2023-09-30,,3
+C00544,Delhi Retailer 0509,GT,Retailer,C00019,North,Delhi,LOC0608,C,2024-01-25,,2
+C00545,Chennai Retailer 0510,GT,Retailer,C00020,South,Chennai,LOC0609,C,2023-01-04,,5
+C00546,Ahmedabad Retailer 0511,GT,Retailer,C00021,West,Ahmedabad,LOC0610,C,2023-07-13,,3
+C00547,Guwahati Retailer 0512,GT,Retailer,C00022,East,Guwahati,LOC0611,C,2023-08-17,,4
+C00548,Delhi Retailer 0513,GT,Retailer,C00023,North,Delhi,LOC0612,,2023-04-19,,2
+C00549,Chennai Retailer 0514,GT,Retailer,C00024,South,Chennai,LOC0613,B,2023-08-10,,5
+C00550,Ahmedabad Retailer 0515,GT,Retailer,C00025,West,Ahmedabad,LOC0614,A,2023-06-24,,4
+C00551,Guwahati Retailer 0516,GT,Retailer,C00026,East,Guwahati,LOC0615,B,2023-05-09,,2
+C00552,Delhi Retailer 0517,GT,Retailer,C00027,North,Delhi,LOC0616,B,2023-08-11,,5
+C00553,Chennai Retailer 0518,GT,Retailer,C00028,South,Chennai,LOC0617,B,2023-02-06,,3
+C00554,Ahmedabad Retailer 0519,GT,Retailer,C00029,West,Ahmedabad,LOC0618,A,2023-06-04,,3
+C00555,Guwahati Retailer 0520,GT,Retailer,C00030,East,Guwahati,LOC0619,C,2023-11-04,,7
+C00556,Delhi Retailer 0521,GT,Retailer,C00031,North,Delhi,LOC0620,A,2023-03-03,,5
+C00557,Chennai Retailer 0522,GT,Retailer,C00032,South,Chennai,LOC0621,C,2023-11-28,,7
+C00558,Ahmedabad Retailer 0523,GT,Retailer,C00033,West,Ahmedabad,LOC0622,A,2023-07-07,,4
+C00559,Guwahati Retailer 0524,GT,Retailer,C00034,East,Guwahati,LOC0623,B,2023-10-10,,3
+C00560,Delhi Retailer 0525,GT,Retailer,C00035,North,Delhi,LOC0624,C,2023-04-17,,3
+C00561,Chennai Retailer 0526,GT,Retailer,C00001,South,Chennai,LOC0625,B,2023-02-07,,7
+C00562,Ahmedabad Retailer 0527,GT,Retailer,C00002,West,Ahmedabad,LOC0626,B,2023-03-14,,2
+C00563,Guwahati Retailer 0528,GT,Retailer,C00003,East,Guwahati,LOC0627,B,2023-07-27,,7
+C00564,Delhi Retailer 0529,GT,Retailer,C00004,North,Delhi,LOC0628,A,2023-07-09,,7
+C00565,Chennai Retailer 0530,GT,Retailer,C00005,South,Chennai,LOC0629,C,2023-08-10,,4
+C00566,Ahmedabad Retailer 0531,GT,Retailer,C00006,West,Ahmedabad,LOC0630,B,2023-09-18,,5
+C00567,Guwahati Retailer 0532,GT,Retailer,C00007,East,Guwahati,LOC0631,C,2023-04-20,,5
+C00568,Delhi Retailer 0533,GT,Retailer,C00008,North,Delhi,LOC0632,B,2024-01-03,,7
+C00569,Chennai Retailer 0534,GT,Retailer,C00009,South,Chennai,LOC0633,C,2023-08-13,,2
+C00570,Ahmedabad Retailer 0535,GT,Retailer,C00010,West,Ahmedabad,LOC0634,B,2023-05-13,,7
+C00571,Guwahati Retailer 0536,GT,Retailer,C00011,East,Guwahati,LOC0635,B,2023-06-09,,2
+C00572,Delhi Retailer 0537,GT,Retailer,C00012,North,Delhi,LOC0636,C,2023-07-25,,7
+C00573,Chennai Retailer 0538,GT,Retailer,C00013,South,Chennai,LOC0637,B,2023-08-02,,2
+C00574,Ahmedabad Retailer 0539,GT,Retailer,C00014,West,Ahmedabad,LOC0638,B,2023-10-18,,7
+C00575,Guwahati Retailer 0540,GT,Retailer,C00015,East,Guwahati,LOC0639,C,2023-10-31,,5
+C00576,Delhi Retailer 0541,GT,Retailer,C00016,North,Delhi,LOC0640,C,2023-03-08,,2
+C00577,Chennai Retailer 0542,GT,Retailer,C00017,South,Chennai,LOC0641,B,2023-03-08,,7
+C00578,Ahmedabad Retailer 0543,GT,Retailer,C00018,West,Ahmedabad,LOC0642,C,2023-02-18,,4
+C00579,Guwahati Retailer 0544,GT,Retailer,C00019,East,Guwahati,LOC0643,C,2024-01-11,,4
+C00580,Delhi Retailer 0545,GT,Retailer,C00020,North,Delhi,LOC0644,B,2023-12-08,,2
+C00581,Chennai Retailer 0546,GT,Retailer,C00021,South,Chennai,LOC0645,C,2023-12-16,,5
+C00582,Ahmedabad Retailer 0547,GT,Retailer,C00022,West,Ahmedabad,LOC0646,C,2023-04-05,,4
+C00583,Guwahati Retailer 0548,GT,Retailer,C00023,East,Guwahati,LOC0647,B,2023-06-22,,4
+C00584,Delhi Retailer 0549,GT,Retailer,C00024,North,Delhi,LOC0648,C,2023-12-18,,2
+C00585,Chennai Retailer 0550,GT,Retailer,C00025,South,Chennai,LOC0649,C,2023-04-05,,7
+C00586,Ahmedabad Retailer 0551,GT,Retailer,C00026,West,Ahmedabad,LOC0650,C,2023-07-12,,2
+C00587,Guwahati Retailer 0552,GT,Retailer,C00027,East,Guwahati,LOC0651,C,2024-01-25,,3
+C00588,Delhi Retailer 0553,GT,Retailer,C00028,North,Delhi,LOC0652,C,2023-10-25,,2
+C00589,Chennai Retailer 0554,GT,Retailer,C00029,South,Chennai,LOC0653,C,2023-08-23,,5
+C00590,Ahmedabad Retailer 0555,GT,Retailer,C00030,West,Ahmedabad,LOC0654,B,2023-09-12,,5
+C00591,Guwahati Retailer 0556,GT,Retailer,C00031,East,Guwahati,LOC0655,A,2024-01-07,,5
+C00592,Delhi Retailer 0557,GT,Retailer,C00032,North,Delhi,LOC0656,B,2023-01-22,,2
+C00593,Chennai Retailer 0558,GT,Retailer,C00033,South,Chennai,LOC0657,C,2023-07-02,,2
+C00594,Ahmedabad Retailer 0559,GT,Retailer,C00034,West,Ahmedabad,LOC0658,C,2023-12-06,,3
+C00595,Guwahati Retailer 0560,GT,Retailer,C00035,East,Guwahati,LOC0659,A,2023-08-06,,5
+C00596,Delhi Retailer 0561,GT,Retailer,C00001,North,Delhi,LOC0660,B,2023-02-23,,4
+C00597,Chennai Retailer 0562,GT,Retailer,C00002,South,Chennai,LOC0661,C,2023-04-11,,7
+C00598,Ahmedabad Retailer 0563,GT,Retailer,C00003,West,Ahmedabad,LOC0662,A,2024-01-16,,5
+C00599,Guwahati Retailer 0564,GT,Retailer,C00004,East,Guwahati,LOC0663,C,2023-12-08,,4
+C00600,Delhi Retailer 0565,GT,Retailer,C00005,North,Delhi,LOC0664,B,2023-05-29,,3
+C00601,Chennai Retailer 0566,GT,Retailer,C00006,South,Chennai,LOC0665,C,2023-11-27,,3
+C00602,Ahmedabad Retailer 0567,GT,Retailer,C00007,West,Ahmedabad,LOC0666,B,2024-01-17,,5
+C00603,Guwahati Retailer 0568,GT,Retailer,C00008,East,Guwahati,LOC0667,C,2023-07-11,,3
+C00604,Delhi Retailer 0569,GT,Retailer,C00009,North,,LOC0668,B,2023-05-28,,4
+C00605,Chennai Retailer 0570,GT,Retailer,C00010,South,Chennai,LOC0669,C,2023-09-12,,7
+C00606,Ahmedabad Retailer 0571,GT,Retailer,C00011,West,Ahmedabad,LOC0670,B,2024-01-13,,7
+C00607,Guwahati Retailer 0572,GT,Retailer,C00012,East,Guwahati,LOC0671,A,2023-08-17,,2
+C00608,Delhi Retailer 0573,GT,Retailer,C00013,North,Delhi,LOC0672,C,2023-03-08,,3
+C00609,Chennai Retailer 0574,GT,Retailer,C00014,South,Chennai,LOC0673,B,2023-08-21,,4
+C00610,Ahmedabad Retailer 0575,GT,Retailer,C00015,West,Ahmedabad,LOC0674,B,2024-02-02,,5
+C00611,Guwahati Retailer 0576,GT,Retailer,C00016,East,Guwahati,LOC0675,B,2023-06-07,,2
+C00612,Delhi Retailer 0577,GT,Retailer,C00017,North,Delhi,LOC0676,B,2023-07-11,,7
+C00613,Chennai Retailer 0578,GT,Retailer,C00018,South,Chennai,LOC0677,B,2023-05-03,,2
+C00614,Ahmedabad Retailer 0579,GT,Retailer,C00019,West,Ahmedabad,LOC0678,C,2023-04-08,,3
+C00615,Guwahati Retailer 0580,GT,Retailer,C00020,East,Guwahati,LOC0679,C,2023-12-29,,3
+C00616,Delhi Retailer 0581,GT,Retailer,C00021,North,Delhi,LOC0680,B,2023-04-05,,5
+C00617,Chennai Retailer 0582,GT,Retailer,C00022,South,Chennai,LOC0681,B,2023-05-09,,2
+C00618,Ahmedabad Retailer 0583,GT,Retailer,C00023,West,Ahmedabad,LOC0682,B,2023-04-11,,5
+C00619,Guwahati Retailer 0584,GT,Retailer,C00024,East,Guwahati,LOC0683,C,2023-12-08,,4
+C00620,Delhi Retailer 0585,GT,Retailer,C00025,North,Delhi,LOC0684,B,2023-11-19,,3
+C00621,Chennai Retailer 0586,GT,Retailer,C00026,South,Chennai,LOC0685,A,2023-03-22,,2
+C00622,Ahmedabad Retailer 0587,GT,Retailer,C00027,West,Ahmedabad,LOC0686,C,2023-04-25,,5
+C00623,Guwahati Retailer 0588,GT,Retailer,C00028,East,Guwahati,LOC0687,C,2023-06-27,,3
+C00624,Delhi Retailer 0589,GT,Retailer,C00029,North,Delhi,LOC0688,B,2023-06-06,,7
+C00625,Chennai Retailer 0590,GT,Retailer,C00030,South,Chennai,LOC0689,C,2023-08-03,,7
+C00626,Ahmedabad Retailer 0591,GT,Retailer,C00031,West,Ahmedabad,LOC0690,B,2023-05-02,,4
+C00627,Guwahati Retailer 0592,GT,Retailer,C00032,East,Guwahati,LOC0691,B,2023-01-25,,5
+C00628,Delhi Retailer 0593,GT,Retailer,C00033,North,,LOC0692,B,2023-01-29,,3
+C00629,Chennai Retailer 0594,GT,Retailer,C00034,South,Chennai,LOC0693,C,2023-03-10,,5
+C00630,Ahmedabad Retailer 0595,GT,Retailer,C00035,West,Ahmedabad,LOC0694,A,2023-10-24,,7
+C00631,Guwahati Retailer 0596,GT,Retailer,C00001,East,Guwahati,LOC0695,C,2023-02-13,,3
+C00632,Delhi Retailer 0597,GT,Retailer,C00002,North,Delhi,LOC0696,C,2023-01-01,,7
+C00633,Chennai Retailer 0598,GT,Retailer,C00003,South,Chennai,LOC0697,B,2024-01-08,,7
+C00634,Ahmedabad Retailer 0599,GT,Retailer,C00004,West,Ahmedabad,LOC0698,B,2023-04-25,,5
+C00635,Guwahati Retailer 0600,GT,Retailer,C00005,East,Guwahati,LOC0699,B,2023-09-12,,4
+C00636,Delhi Retailer 0601,GT,Retailer,C00006,North,Delhi,LOC0700,C,2023-07-05,,4
+C00637,Chennai Retailer 0602,GT,Retailer,C00007,South,Chennai,LOC0701,C,2023-03-20,,2
+C00638,Ahmedabad Retailer 0603,GT,Retailer,C00008,West,Ahmedabad,LOC0702,C,2023-10-30,,4
+C00639,Guwahati Retailer 0604,GT,Retailer,C00009,East,Guwahati,LOC0703,B,2023-09-05,,5
+C00640,Delhi Retailer 0605,GT,Retailer,C00010,North,Delhi,LOC0704,C,2023-10-31,,3
+C00641,Chennai Retailer 0606,GT,Retailer,C00011,South,Chennai,LOC0705,A,2023-07-05,,4
+C00642,Ahmedabad Retailer 0607,GT,Retailer,C00012,West,Ahmedabad,LOC0706,A,2023-11-10,,5
+C00643,Guwahati Retailer 0608,GT,Retailer,C00013,East,Guwahati,LOC0707,A,2023-04-12,,4
+C00644,Delhi Retailer 0609,GT,Retailer,C00014,North,Delhi,LOC0708,B,2023-04-27,,3
+C00645,Chennai Retailer 0610,GT,Retailer,C00015,South,Chennai,LOC0709,C,2023-04-05,,5
+C00646,Ahmedabad Retailer 0611,GT,Retailer,C00016,West,Ahmedabad,LOC0710,C,2023-05-02,,2
+C00647,Guwahati Retailer 0612,GT,Retailer,C00017,East,Guwahati,LOC0711,A,2023-05-16,,4
+C00648,Delhi Retailer 0613,GT,Retailer,C00018,North,Delhi,LOC0712,C,2023-10-05,,7
+C00649,Chennai Retailer 0614,GT,Retailer,C00019,South,Chennai,LOC0713,B,2023-10-28,,4
+C00650,Ahmedabad Retailer 0615,GT,Retailer,C00020,West,Ahmedabad,LOC0714,B,2023-12-14,,5
+C00651,Guwahati Retailer 0616,GT,Retailer,C00021,East,Guwahati,LOC0715,C,2023-10-04,,2
+C00652,Delhi Retailer 0617,GT,Retailer,C00022,North,Delhi,LOC0716,B,2023-09-23,,2
+C00653,Chennai Retailer 0618,GT,Retailer,C00023,South,Chennai,LOC0717,A,2023-05-01,,3
+C00654,Ahmedabad Retailer 0619,GT,Retailer,C00024,West,Ahmedabad,LOC0718,B,2023-05-04,,5
+C00655,Guwahati Retailer 0620,GT,Retailer,C00025,East,Guwahati,LOC0719,B,2023-07-16,,4
+C00656,Delhi Retailer 0621,GT,Retailer,C00026,North,Delhi,LOC0720,C,2023-03-31,,5
+C00657,Chennai Retailer 0622,GT,Retailer,C00027,South,Chennai,LOC0721,C,2023-05-01,,3
+C00658,Ahmedabad Retailer 0623,GT,Retailer,C00028,West,Ahmedabad,LOC0722,B,2023-12-05,,4
+C00659,Guwahati Retailer 0624,GT,Retailer,C00029,East,Guwahati,LOC0723,A,2023-07-14,,4
+C00660,Delhi Retailer 0625,GT,Retailer,C00030,North,Delhi,LOC0724,C,2024-01-03,,7
+C00661,Chennai Retailer 0626,GT,Retailer,C00031,South,Chennai,LOC0725,C,2024-01-13,,7
+C00662,Ahmedabad Retailer 0627,GT,Retailer,C00032,West,Ahmedabad,LOC0726,B,2024-01-20,,3
+C00663,Guwahati Retailer 0628,GT,Retailer,C00033,East,,LOC0727,C,2023-04-28,,7
+C00664,Delhi Retailer 0629,GT,Retailer,C00034,North,Delhi,LOC0728,C,2023-09-18,,4
+C00665,Chennai Retailer 0630,GT,Retailer,C00035,South,Chennai,LOC0729,C,2023-11-23,,4
+C00666,Ahmedabad Retailer 0631,GT,Retailer,C00001,West,Ahmedabad,LOC0730,B,2023-03-27,,2
+C00667,Guwahati Retailer 0632,GT,Retailer,C00002,East,Guwahati,LOC0731,C,2023-07-02,,3
+C00668,Delhi Retailer 0633,GT,Retailer,C00003,North,Delhi,LOC0732,A,2024-01-02,,5
+C00669,Chennai Retailer 0634,GT,Retailer,C00004,South,Chennai,LOC0733,C,2023-10-21,,2
+C00670,Ahmedabad Retailer 0635,GT,Retailer,C00005,West,Ahmedabad,LOC0734,A,2023-06-18,,4
+C00671,Guwahati Retailer 0636,GT,Retailer,C00006,East,Guwahati,LOC0735,A,2023-04-17,,5
+C00672,Delhi Retailer 0637,GT,Retailer,C00007,North,Delhi,LOC0736,C,2023-11-08,,4
+C00673,Chennai Retailer 0638,GT,Retailer,C00008,South,Chennai,LOC0737,B,2023-04-25,,5
+C00674,Ahmedabad Retailer 0639,GT,Retailer,C00009,West,Ahmedabad,LOC0738,C,2023-09-06,,2
+C00675,Guwahati Retailer 0640,GT,Retailer,C00010,East,Guwahati,LOC0739,B,2023-11-25,,5
+C00676,Delhi Retailer 0641,GT,Retailer,C00011,North,Delhi,LOC0740,B,2023-11-04,,3
+C00677,Chennai Retailer 0642,GT,Retailer,C00012,South,Chennai,LOC0741,C,2023-05-23,,5
+C00678,Ahmedabad Retailer 0643,GT,Retailer,C00013,West,Ahmedabad,LOC0742,C,2023-05-31,,4
+C00679,Guwahati Retailer 0644,GT,Retailer,C00014,East,Guwahati,LOC0743,B,2023-07-15,,2
+C00680,Delhi Retailer 0645,GT,Retailer,C00015,North,Delhi,LOC0744,C,2023-03-13,,2
+C00681,Chennai Retailer 0646,GT,Retailer,C00016,South,Chennai,LOC0745,B,2023-09-04,,2
+C00682,Ahmedabad Retailer 0647,GT,Retailer,C00017,West,Ahmedabad,LOC0746,B,2023-06-30,,3
+C00683,Guwahati Retailer 0648,GT,Retailer,C00018,East,Guwahati,LOC0747,B,2023-12-28,,2
+C00684,Delhi Retailer 0649,GT,Retailer,C00019,North,Delhi,LOC0748,C,2023-11-27,,2
+C00685,Chennai Retailer 0650,GT,Retailer,C00020,South,Chennai,LOC0749,B,2023-02-23,,7
+C00686,MetroMart Store 001,MT,MT_Store,CHAIN01,North,Delhi,LOC0900,B,2023-01-01,,2
+C00687,MetroMart Store 002,MT,MT_Store,CHAIN02,South,Chennai,LOC0901,A,2023-01-01,,2
+C00688,MetroMart Store 003,MT,MT_Store,CHAIN03,West,Ahmedabad,LOC0902,C,2023-01-01,,2
+C00689,MetroMart Store 004,MT,MT_Store,CHAIN04,East,Guwahati,LOC0903,A,2023-01-01,,3
+C00690,MetroMart Store 005,MT,MT_Store,CHAIN05,North,Delhi,LOC0904,C,2023-01-01,,1
+C00691,MetroMart Store 006,MT,MT_Store,CHAIN01,South,Chennai,LOC0905,A,2023-01-01,,3
+C00692,MetroMart Store 007,MT,MT_Store,CHAIN02,West,Ahmedabad,LOC0906,B,2023-01-01,,1
+C00693,MetroMart Store 008,MT,MT_Store,CHAIN03,East,Guwahati,LOC0907,B,2023-01-01,,1
+C00694,MetroMart Store 009,MT,MT_Store,CHAIN04,North,Delhi,LOC0908,A,2023-01-01,,1
+C00695,MetroMart Store 010,MT,MT_Store,CHAIN05,South,Chennai,LOC0909,A,2023-01-01,,3
+C00696,MetroMart Store 011,MT,MT_Store,CHAIN01,West,Ahmedabad,LOC0910,A,2023-01-01,,3
+C00697,MetroMart Store 012,MT,MT_Store,CHAIN02,East,Guwahati,LOC0911,A,2023-01-01,,2
+C00698,MetroMart Store 013,MT,MT_Store,CHAIN03,North,Delhi,LOC0912,B,2023-01-01,,3
+C00699,MetroMart Store 014,MT,MT_Store,CHAIN04,South,Chennai,LOC0913,B,2023-01-01,,3
+C00700,MetroMart Store 015,MT,MT_Store,CHAIN05,West,Ahmedabad,LOC0914,B,2023-01-01,,2
+C00701,MetroMart Store 016,MT,MT_Store,CHAIN01,East,Guwahati,LOC0915,C,2023-01-01,,3
+C00702,MetroMart Store 017,MT,MT_Store,CHAIN02,North,Delhi,LOC0916,B,2023-01-01,,3
+C00703,MetroMart Store 018,MT,MT_Store,CHAIN03,South,Chennai,LOC0917,B,2023-01-01,,3
+C00704,MetroMart Store 019,MT,MT_Store,CHAIN04,West,Ahmedabad,LOC0918,C,2023-01-01,,2
+C00705,MetroMart Store 020,MT,MT_Store,CHAIN05,East,Guwahati,LOC0919,B,2023-01-01,,1
+C00706,MetroMart Store 021,MT,MT_Store,CHAIN01,North,Delhi,LOC0920,A,2023-01-01,,2
+C00707,MetroMart Store 022,MT,MT_Store,CHAIN02,South,Chennai,LOC0921,,2023-01-01,,1
+C00708,MetroMart Store 023,MT,MT_Store,CHAIN03,West,Ahmedabad,LOC0922,B,2023-01-01,,1
+C00709,MetroMart Store 024,MT,MT_Store,CHAIN04,East,Guwahati,LOC0923,A,2023-01-01,,3
+C00710,MetroMart Store 025,MT,MT_Store,CHAIN05,North,Delhi,LOC0924,B,2023-01-01,,1
+C00711,MetroMart Store 026,MT,MT_Store,CHAIN01,South,Chennai,LOC0925,A,2023-01-01,,3
+C00712,MetroMart Store 027,MT,MT_Store,CHAIN02,West,Ahmedabad,LOC0926,B,2023-01-01,,3
+C00713,MetroMart Store 028,MT,MT_Store,CHAIN03,East,Guwahati,LOC0927,B,2023-01-01,,3
+C00714,MetroMart Store 029,MT,MT_Store,CHAIN04,North,Delhi,LOC0928,B,2023-01-01,,2
+C00715,MetroMart Store 030,MT,MT_Store,CHAIN05,South,Chennai,LOC0929,B,2023-01-01,,2
+C00716,MetroMart Store 031,MT,MT_Store,CHAIN01,West,Ahmedabad,LOC0930,A,2023-01-01,,1
+C00717,MetroMart Store 032,MT,MT_Store,CHAIN02,East,Guwahati,LOC0931,A,2023-01-01,,3
+C00718,MetroMart Store 033,MT,MT_Store,CHAIN03,North,Delhi,LOC0932,A,2023-01-01,,1
+C00719,MetroMart Store 034,MT,MT_Store,CHAIN04,South,Chennai,LOC0933,A,2023-01-01,,2
+C00720,MetroMart Store 035,MT,MT_Store,CHAIN05,West,Ahmedabad,LOC0934,A,2023-01-01,,1
+C00721,MetroMart Store 036,MT,MT_Store,CHAIN01,East,Guwahati,LOC0935,A,2023-01-01,,1
+C00722,MetroMart Store 037,MT,MT_Store,CHAIN02,North,Delhi,LOC0936,C,2023-01-01,,1
+C00723,MetroMart Store 038,MT,MT_Store,CHAIN03,South,Chennai,LOC0937,A,2023-01-01,,1
+C00724,MetroMart Store 039,MT,MT_Store,CHAIN04,West,Ahmedabad,LOC0938,B,2023-01-01,,3
+C00725,MetroMart Store 040,MT,MT_Store,CHAIN05,East,Guwahati,LOC0939,B,2023-01-01,,2
+C00726,MetroMart Store 041,MT,MT_Store,CHAIN01,North,Delhi,LOC0940,A,2023-01-01,,3
+C00727,MetroMart Store 042,MT,MT_Store,CHAIN02,South,Chennai,LOC0941,B,2023-01-01,,1
+C00728,MetroMart Store 043,MT,MT_Store,CHAIN03,West,Ahmedabad,LOC0942,A,2023-01-01,,3
+C00729,MetroMart Store 044,MT,MT_Store,CHAIN04,East,Guwahati,LOC0943,B,2023-01-01,,2
+C00730,MetroMart Store 045,MT,MT_Store,CHAIN05,North,Delhi,LOC0944,B,2023-01-01,,2
+C00731,MetroMart Store 046,MT,MT_Store,CHAIN01,South,Chennai,LOC0945,B,2023-01-01,,3
+C00732,MetroMart Store 047,MT,MT_Store,CHAIN02,West,Ahmedabad,LOC0946,B,2023-01-01,,2
+C00733,MetroMart Store 048,MT,MT_Store,CHAIN03,East,Guwahati,LOC0947,A,2023-01-01,,2
+C00734,MetroMart Store 049,MT,MT_Store,CHAIN04,North,Delhi,LOC0948,A,2023-01-01,,2
+C00735,MetroMart Store 050,MT,MT_Store,CHAIN05,South,Chennai,LOC0949,B,2023-01-01,,3
+C00736,MetroMart Store 051,MT,MT_Store,CHAIN01,West,Ahmedabad,LOC0950,A,2023-01-01,,3
+C00737,MetroMart Store 052,MT,MT_Store,CHAIN02,East,Guwahati,LOC0951,B,2023-01-01,,2
+C00738,MetroMart Store 053,MT,MT_Store,CHAIN03,North,Delhi,LOC0952,A,2023-01-01,,1
+C00739,MetroMart Store 054,MT,MT_Store,CHAIN04,South,Chennai,LOC0953,A,2023-01-01,,1
+C00740,MetroMart Store 055,MT,MT_Store,CHAIN05,West,Ahmedabad,LOC0954,B,2023-01-01,,1
+C00741,MetroMart Store 056,MT,MT_Store,CHAIN01,East,Guwahati,LOC0955,A,2023-01-01,,1
+C00742,MetroMart Store 057,MT,MT_Store,CHAIN02,North,Delhi,LOC0956,A,2023-01-01,,1
+C00743,MetroMart Store 058,MT,MT_Store,CHAIN03,South,Chennai,LOC0957,A,2023-01-01,,1
+C00744,MetroMart Store 059,MT,MT_Store,CHAIN04,West,Ahmedabad,LOC0958,A,2023-01-01,,3
+C00745,MetroMart Store 060,MT,MT_Store,CHAIN05,East,Guwahati,LOC0959,B,2023-01-01,,3
+C00746,MetroMart Store 061,MT,MT_Store,CHAIN01,North,Delhi,LOC0960,C,2023-01-01,,1
+C00747,MetroMart Store 062,MT,MT_Store,CHAIN02,South,Chennai,LOC0961,B,2023-01-01,,3
+C00748,MetroMart Store 063,MT,MT_Store,CHAIN03,West,Ahmedabad,LOC0962,A,2023-01-01,,3
+C00749,MetroMart Store 064,MT,MT_Store,CHAIN04,East,Guwahati,LOC0963,C,2023-01-01,,2
+C00750,MetroMart Store 065,MT,MT_Store,CHAIN05,North,Delhi,LOC0964,B,2023-01-01,,3
+C00751,MetroMart Store 066,MT,MT_Store,CHAIN01,South,Chennai,LOC0965,C,2023-01-01,,2
+C00752,MetroMart Store 067,MT,MT_Store,CHAIN02,West,Ahmedabad,LOC0966,C,2023-01-01,,3
+C00753,MetroMart Store 068,MT,MT_Store,CHAIN03,East,Guwahati,LOC0967,A,2023-01-01,,3
+C00754,MetroMart Store 069,MT,MT_Store,CHAIN04,North,Delhi,LOC0968,A,2023-01-01,,1
+C00755,MetroMart Store 070,MT,MT_Store,CHAIN05,South,Chennai,LOC0969,A,2023-01-01,,2
+C00756,MetroMart Store 071,MT,MT_Store,CHAIN01,West,Ahmedabad,LOC0970,A,2023-01-01,,1
+C00757,MetroMart Store 072,MT,MT_Store,CHAIN02,East,Guwahati,LOC0971,A,2023-01-01,,2
+C00758,MetroMart Store 073,MT,MT_Store,CHAIN03,North,Delhi,LOC0972,B,2023-01-01,,1
+C00759,MetroMart Store 074,MT,MT_Store,CHAIN04,South,Chennai,LOC0973,C,2023-01-01,,3
+C00760,MetroMart Store 075,MT,MT_Store,CHAIN05,West,Ahmedabad,LOC0974,B,2023-01-01,,3
+C00761,MetroMart Store 076,MT,MT_Store,CHAIN01,East,Guwahati,LOC0975,A,2023-01-01,,3
+C00762,MetroMart Store 077,MT,MT_Store,CHAIN02,North,Delhi,LOC0976,C,2023-01-01,,1
+C00763,MetroMart Store 078,MT,MT_Store,CHAIN03,South,Chennai,LOC0977,C,2023-01-01,,2
+C00764,MetroMart Store 079,MT,MT_Store,CHAIN04,West,Ahmedabad,LOC0978,A,2023-01-01,,2
+C00765,MetroMart Store 080,MT,MT_Store,CHAIN05,East,Guwahati,LOC0979,A,2023-01-01,,3
+C00766,MetroMart Store 081,MT,MT_Store,CHAIN01,North,Delhi,LOC0980,C,2023-01-01,,3
+C00767,MetroMart Store 082,MT,MT_Store,CHAIN02,South,Chennai,LOC0981,A,2023-01-01,,1
+C00768,MetroMart Store 083,MT,MT_Store,CHAIN03,West,Ahmedabad,LOC0982,A,2023-01-01,,2
+C00769,MetroMart Store 084,MT,MT_Store,CHAIN04,East,Guwahati,LOC0983,B,2023-01-01,,3
+C00770,MetroMart Store 085,MT,MT_Store,CHAIN05,North,Delhi,LOC0984,B,2023-01-01,,1
+C00771,MetroMart Store 086,MT,MT_Store,CHAIN01,South,Chennai,LOC0985,B,2023-01-01,,2
+C00772,MetroMart Store 087,MT,MT_Store,CHAIN02,West,Ahmedabad,LOC0986,A,2023-01-01,,2
+C00773,MetroMart Store 088,MT,MT_Store,CHAIN03,East,Guwahati,LOC0987,B,2023-01-01,,1
+C00774,MetroMart Store 089,MT,MT_Store,CHAIN04,North,Delhi,LOC0988,B,2023-01-01,,2
+C00775,MetroMart Store 090,MT,MT_Store,CHAIN05,South,Chennai,LOC0989,B,2023-01-01,,3
+C00776,ShopKart,ECOM,Marketplace,,National,National,LOC1100,A,2023-01-01,,1
+C00777,BuyNow,ECOM,Marketplace,,National,National,LOC1101,A,2023-01-01,,1
+C00778,MegaOnline,ECOM,Marketplace,,National,National,LOC1102,A,2023-01-01,,1
+C00779,FlashDash Dark Store 001,QC,Dark_Store,,North,Delhi,LOC1200,A,2023-12-20,,1
+C00780,FlashDash Dark Store 002,QC,Dark_Store,,South,Chennai,LOC1201,A,2023-04-18,,0
+C00781,FlashDash Dark Store 003,QC,Dark_Store,,West,Ahmedabad,LOC1202,B,2023-06-29,,0
+C00782,FlashDash Dark Store 004,QC,Dark_Store,,East,Guwahati,LOC1203,A,2023-11-17,,1
+C00783,FlashDash Dark Store 005,QC,Dark_Store,,North,,LOC1204,B,2023-07-20,,1
+C00784,FlashDash Dark Store 006,QC,Dark_Store,,South,Chennai,LOC1205,B,2024-01-01,,0
+C00785,FlashDash Dark Store 007,QC,Dark_Store,,West,Ahmedabad,LOC1206,B,2023-09-13,,1
+C00786,FlashDash Dark Store 008,QC,Dark_Store,,East,Guwahati,LOC1207,A,2023-09-01,,0
+C00787,FlashDash Dark Store 009,QC,Dark_Store,,North,Delhi,LOC1208,B,2024-01-21,,1
+C00788,FlashDash Dark Store 010,QC,Dark_Store,,South,Chennai,LOC1209,A,2023-10-06,,0
+C00789,FlashDash Dark Store 011,QC,Dark_Store,,West,Ahmedabad,LOC1210,C,2023-11-04,,1
+C00790,FlashDash Dark Store 012,QC,Dark_Store,,East,Guwahati,LOC1211,B,2023-08-20,,0
+C00791,FlashDash Dark Store 013,QC,Dark_Store,,North,Delhi,LOC1212,C,2023-03-08,,1
+C00792,FlashDash Dark Store 014,QC,Dark_Store,,South,Chennai,LOC1213,A,2023-08-17,,1
+C00793,FlashDash Dark Store 015,QC,Dark_Store,,West,Ahmedabad,LOC1214,B,2023-09-08,,1
+C00794,FlashDash Dark Store 016,QC,Dark_Store,,East,Guwahati,LOC1215,B,2023-06-30,,0
+C00795,FlashDash Dark Store 017,QC,Dark_Store,,North,Delhi,LOC1216,A,2023-08-11,,0
+C00796,FlashDash Dark Store 018,QC,Dark_Store,,South,Chennai,LOC1217,C,2024-01-15,,0
+C00797,FlashDash Dark Store 019,QC,Dark_Store,,West,Ahmedabad,LOC1218,A,2024-02-26,,0
+C00798,FlashDash Dark Store 020,QC,Dark_Store,,East,Guwahati,LOC1219,B,2023-07-14,,1
+C00799,FlashDash Dark Store 021,QC,Dark_Store,,North,Delhi,LOC1220,B,2023-03-29,,0
+C00800,FlashDash Dark Store 022,QC,Dark_Store,,South,Chennai,LOC1221,A,2023-12-12,,1
+C00801,FlashDash Dark Store 023,QC,Dark_Store,,West,Ahmedabad,LOC1222,C,2023-01-28,,0
+C00802,FlashDash Dark Store 024,QC,Dark_Store,,East,Guwahati,LOC1223,A,2023-03-30,,1
+C00803,FlashDash Dark Store 025,QC,Dark_Store,,North,Delhi,LOC1224,A,2023-06-27,,0
+C00804,FlashDash Dark Store 026,QC,Dark_Store,,South,Chennai,LOC1225,C,2024-03-29,,0
+C00805,FlashDash Dark Store 027,QC,Dark_Store,,West,Ahmedabad,LOC1226,C,2023-02-17,,0
+C00806,FlashDash Dark Store 028,QC,Dark_Store,,East,Guwahati,LOC1227,C,2023-12-05,,1
+C00807,FlashDash Dark Store 029,QC,Dark_Store,,North,Delhi,LOC1228,B,2023-10-24,,1
+C00808,FlashDash Dark Store 030,QC,Dark_Store,,South,Chennai,LOC1229,B,2024-01-18,,1
+C00809,FlashDash Dark Store 031,QC,Dark_Store,,West,Ahmedabad,LOC1230,A,2023-04-18,,0
+C00810,FlashDash Dark Store 032,QC,Dark_Store,,East,Guwahati,LOC1231,B,2023-09-19,,0
+C00811,FlashDash Dark Store 033,QC,Dark_Store,,North,Delhi,LOC1232,A,2024-04-16,,1
+C00812,FlashDash Dark Store 034,QC,Dark_Store,,South,Chennai,LOC1233,A,2023-04-06,,1
+C00813,FlashDash Dark Store 035,QC,Dark_Store,,West,Ahmedabad,LOC1234,B,2023-05-30,,1
+C00814,FlashDash Dark Store 036,QC,Dark_Store,,East,Guwahati,LOC1235,C,2024-03-21,,1
+C00815,FlashDash Dark Store 037,QC,Dark_Store,,North,Delhi,LOC1236,A,2023-04-19,,1
+C00816,FlashDash Dark Store 038,QC,Dark_Store,,South,Chennai,LOC1237,C,2023-06-04,,1
+C00817,FlashDash Dark Store 039,QC,Dark_Store,,West,Ahmedabad,LOC1238,B,2024-01-16,,1
+C00818,FlashDash Dark Store 040,QC,Dark_Store,,East,Guwahati,LOC1239,C,2023-07-15,,0
+C00819,FlashDash Dark Store 041,QC,Dark_Store,,North,Delhi,LOC1240,B,2024-03-05,,1
+C00820,FlashDash Dark Store 042,QC,Dark_Store,,South,Chennai,LOC1241,C,2024-01-14,,1
+C00821,FlashDash Dark Store 043,QC,Dark_Store,,West,Ahmedabad,LOC1242,A,2023-09-19,,1
+C00822,FlashDash Dark Store 044,QC,Dark_Store,,East,Guwahati,LOC1243,B,2023-01-25,,1
+C00823,FlashDash Dark Store 045,QC,Dark_Store,,North,Delhi,LOC1244,C,2023-04-17,,1
+C00824,FlashDash Dark Store 046,QC,Dark_Store,,South,Chennai,LOC1245,A,2023-05-03,,0
+C00825,FlashDash Dark Store 047,QC,Dark_Store,,West,Ahmedabad,LOC1246,B,2023-04-07,,0
+C00826,FlashDash Dark Store 048,QC,Dark_Store,,East,Guwahati,LOC1247,A,2024-02-03,,1
+C00827,FlashDash Dark Store 049,QC,Dark_Store,,North,Delhi,LOC1248,C,2023-07-14,,0
+C00828,FlashDash Dark Store 050,QC,Dark_Store,,South,Chennai,LOC1249,B,2023-07-13,,0
+C00829,FlashDash Dark Store 051,QC,Dark_Store,,West,Ahmedabad,LOC1250,C,2023-09-17,,0
+C00830,FlashDash Dark Store 052,QC,Dark_Store,,East,Guwahati,LOC1251,A,2024-02-27,,0
+C00831,FlashDash Dark Store 053,QC,Dark_Store,,North,Delhi,LOC1252,A,2023-10-15,,0
+C00832,FlashDash Dark Store 054,QC,Dark_Store,,South,Chennai,LOC1253,A,2023-12-17,,0
+C00833,FlashDash Dark Store 055,QC,Dark_Store,,West,Ahmedabad,LOC1254,A,2024-05-02,,0
+C00834,FlashDash Dark Store 056,QC,Dark_Store,,East,Guwahati,LOC1255,C,2023-03-24,,1
+C00835,FlashDash Dark Store 057,QC,Dark_Store,,North,Delhi,LOC1256,C,2024-03-18,,0
+C00836,FlashDash Dark Store 058,QC,Dark_Store,,South,Chennai,LOC1257,C,2023-08-14,,0
+C00837,FlashDash Dark Store 059,QC,Dark_Store,,West,Ahmedabad,LOC1258,C,2023-02-15,,0
+C00838,FlashDash Dark Store 060,QC,Dark_Store,,East,Guwahati,LOC1259,A,2023-08-15,,1
+C00839,FlashDash Dark Store 061,QC,Dark_Store,,North,Delhi,LOC1260,C,2024-02-27,,0
+C00840,FlashDash Dark Store 062,QC,Dark_Store,,South,Chennai,LOC1261,C,2024-03-15,,1
+C00841,FlashDash Dark Store 063,QC,Dark_Store,,West,Ahmedabad,LOC1262,B,2023-10-19,,0
+C00842,FlashDash Dark Store 064,QC,Dark_Store,,East,Guwahati,LOC1263,B,2023-10-12,,1
+C00843,FlashDash Dark Store 065,QC,Dark_Store,,North,Delhi,LOC1264,A,2023-01-02,,1
+C00844,FlashDash Dark Store 066,QC,Dark_Store,,South,Chennai,LOC1265,A,2023-08-11,,0
+C00845,FlashDash Dark Store 067,QC,Dark_Store,,West,Ahmedabad,LOC1266,B,2023-10-12,,1
+C00846,FlashDash Dark Store 068,QC,Dark_Store,,East,Guwahati,LOC1267,B,2023-04-14,,0
+C00847,FlashDash Dark Store 069,QC,Dark_Store,,North,Delhi,LOC1268,B,2023-07-27,,0
+C00848,FlashDash Dark Store 070,QC,Dark_Store,,South,Chennai,LOC1269,A,2023-12-15,,0
+C00849,FlashDash Dark Store 071,QC,Dark_Store,,West,Ahmedabad,LOC1270,B,2023-01-25,,1
+C00850,FlashDash Dark Store 072,QC,Dark_Store,,East,Guwahati,LOC1271,B,2023-08-21,,1
+C00851,FlashDash Dark Store 073,QC,Dark_Store,,North,Delhi,LOC1272,B,2023-06-24,,0
+C00852,FlashDash Dark Store 074,QC,Dark_Store,,South,Chennai,LOC1273,A,2023-06-04,,0
+C00853,FlashDash Dark Store 075,QC,Dark_Store,,West,Ahmedabad,LOC1274,A,2023-05-11,,0
+C00854,FlashDash Dark Store 076,QC,Dark_Store,,East,Guwahati,LOC1275,C,2024-02-13,,0
+C00855,FlashDash Dark Store 077,QC,Dark_Store,,North,Delhi,LOC1276,A,2023-06-09,,1
+C00856,FlashDash Dark Store 078,QC,Dark_Store,,South,Chennai,LOC1277,B,2024-03-07,,0
+C00857,FlashDash Dark Store 079,QC,Dark_Store,,West,Ahmedabad,LOC1278,B,2023-12-29,,1
+C00858,FlashDash Dark Store 080,QC,Dark_Store,,East,Guwahati,LOC1279,A,2023-12-21,,1
+C00859,FlashDash Dark Store 081,QC,Dark_Store,,North,Delhi,LOC1280,A,2023-06-21,,1
+C00860,FlashDash Dark Store 082,QC,Dark_Store,,South,Chennai,LOC1281,B,2023-08-20,,1
+C00861,FlashDash Dark Store 083,QC,Dark_Store,,West,Ahmedabad,LOC1282,A,2024-01-03,,1
+C00862,FlashDash Dark Store 084,QC,Dark_Store,,East,Guwahati,LOC1283,B,2023-04-18,,0
+C00863,FlashDash Dark Store 085,QC,Dark_Store,,North,Delhi,LOC1284,A,2024-01-16,,0
+C00864,FlashDash Dark Store 086,QC,Dark_Store,,South,Chennai,LOC1285,A,2024-04-19,,0
+C00865,FlashDash Dark Store 087,QC,Dark_Store,,West,Ahmedabad,LOC1286,B,2023-10-27,,1
+C00866,FlashDash Dark Store 088,QC,Dark_Store,,East,Guwahati,LOC1287,B,2023-11-02,,0
+C00867,FlashDash Dark Store 089,QC,Dark_Store,,North,Delhi,LOC1288,B,2023-12-14,,0
+C00868,FlashDash Dark Store 090,QC,Dark_Store,,South,Chennai,LOC1289,B,2023-01-18,,0
+C00869,FlashDash Dark Store 091,QC,Dark_Store,,West,Ahmedabad,LOC1290,B,2023-09-13,,1
+C00870,FlashDash Dark Store 092,QC,Dark_Store,,East,Guwahati,LOC1291,C,2023-01-25,,0
+C00871,FlashDash Dark Store 093,QC,Dark_Store,,North,Delhi,LOC1292,A,2023-11-30,,0
+C00872,FlashDash Dark Store 094,QC,Dark_Store,,South,Chennai,LOC1293,C,2023-09-20,,0
+C00873,FlashDash Dark Store 095,QC,Dark_Store,,West,Ahmedabad,LOC1294,C,2023-03-29,,0
+C00874,FlashDash Dark Store 096,QC,Dark_Store,,East,Guwahati,LOC1295,C,2024-02-19,,1
+C00875,FlashDash Dark Store 097,QC,Dark_Store,,North,Delhi,LOC1296,A,2024-04-01,,0
+C00876,FlashDash Dark Store 098,QC,Dark_Store,,South,Chennai,LOC1297,B,2023-10-26,,0
+C00877,FlashDash Dark Store 099,QC,Dark_Store,,West,Ahmedabad,LOC1298,B,2024-01-30,,0
+C00878,FlashDash Dark Store 100,QC,Dark_Store,,East,Guwahati,LOC1299,B,2024-05-09,,0
+C00879,FlashDash Dark Store 101,QC,Dark_Store,,North,Delhi,LOC1300,C,2023-04-16,,1
+C00880,FlashDash Dark Store 102,QC,Dark_Store,,South,Chennai,LOC1301,B,2023-03-20,,0
+C00881,FlashDash Dark Store 103,QC,Dark_Store,,West,Ahmedabad,LOC1302,A,2023-09-25,,0
+C00882,FlashDash Dark Store 104,QC,Dark_Store,,East,Guwahati,LOC1303,A,2023-01-26,,0
+C00883,FlashDash Dark Store 105,QC,Dark_Store,,North,Delhi,LOC1304,A,2023-10-18,,0
+C00884,FlashDash Dark Store 106,QC,Dark_Store,,South,Chennai,LOC1305,A,2023-09-03,,1
+C00885,FlashDash Dark Store 107,QC,Dark_Store,,West,Ahmedabad,LOC1306,C,2023-05-30,,1
+C00886,FlashDash Dark Store 108,QC,Dark_Store,,East,Guwahati,LOC1307,B,2023-11-24,,1
+C00887,FlashDash Dark Store 109,QC,Dark_Store,,North,Delhi,LOC1308,A,2023-05-11,,1
+C00888,FlashDash Dark Store 110,QC,Dark_Store,,South,Chennai,LOC1309,B,2024-03-27,,1
+C00889,FlashDash Dark Store 111,QC,Dark_Store,,West,Ahmedabad,LOC1310,C,2023-01-11,,1
+C00890,FlashDash Dark Store 112,QC,Dark_Store,,East,Guwahati,LOC1311,B,2023-02-02,,1
+C00891,FlashDash Dark Store 113,QC,Dark_Store,,North,Delhi,LOC1312,A,2023-07-05,,0
+C00892,FlashDash Dark Store 114,QC,Dark_Store,,South,Chennai,LOC1313,C,2024-01-19,,1
+C00893,FlashDash Dark Store 115,QC,Dark_Store,,West,Ahmedabad,LOC1314,B,2024-01-24,,0
+C00894,FlashDash Dark Store 116,QC,Dark_Store,,East,Guwahati,LOC1315,A,2023-05-03,,0
+C00895,FlashDash Dark Store 117,QC,Dark_Store,,North,Delhi,LOC1316,A,2023-07-29,,1
+C00896,FlashDash Dark Store 118,QC,Dark_Store,,South,Chennai,LOC1317,A,2023-08-11,,1
+C00897,FlashDash Dark Store 119,QC,Dark_Store,,West,Ahmedabad,LOC1318,B,2023-11-14,,1
+C00898,FlashDash Dark Store 120,QC,Dark_Store,,East,Guwahati,LOC1319,C,2024-01-31,,1
+C00899,FlashDash Dark Store 121,QC,Dark_Store,,North,Delhi,LOC1320,C,2024-02-25,,1
+C00900,FlashDash Dark Store 122,QC,Dark_Store,,South,Chennai,LOC1321,B,2023-03-29,,1
+C00901,FlashDash Dark Store 123,QC,Dark_Store,,West,Ahmedabad,LOC1322,B,2024-01-07,,1
+C00902,FlashDash Dark Store 124,QC,Dark_Store,,East,Guwahati,LOC1323,C,2024-01-22,,1
+C00903,FlashDash Dark Store 125,QC,Dark_Store,,North,Delhi,LOC1324,B,2023-03-17,,1
+C00904,FlashDash Dark Store 126,QC,Dark_Store,,South,Chennai,LOC1325,C,2023-12-31,,1
+C00905,FlashDash Dark Store 127,QC,Dark_Store,,West,Ahmedabad,LOC1326,B,2023-12-05,,0
+C00906,FlashDash Dark Store 128,QC,Dark_Store,,East,Guwahati,LOC1327,C,2023-05-17,,0
+C00907,FlashDash Dark Store 129,QC,Dark_Store,,North,Delhi,LOC1328,A,2023-12-24,,1
+C00908,FlashDash Dark Store 130,QC,Dark_Store,,South,Chennai,LOC1329,A,2023-09-06,,0
+C00909,FlashDash Dark Store 131,QC,Dark_Store,,West,Ahmedabad,LOC1330,A,2024-03-15,,0
+C00910,FlashDash Dark Store 132,QC,Dark_Store,,East,Guwahati,LOC1331,C,2023-06-12,,0
+C00911,FlashDash Dark Store 133,QC,Dark_Store,,North,Delhi,LOC1332,A,2023-02-15,,0
+C00912,FlashDash Dark Store 134,QC,Dark_Store,,South,Chennai,LOC1333,A,2023-01-03,,0
+C00913,FlashDash Dark Store 135,QC,Dark_Store,,West,Ahmedabad,LOC1334,B,2023-03-21,,1
+C00914,FlashDash Dark Store 136,QC,Dark_Store,,East,Guwahati,LOC1335,B,2023-01-11,,1
+C00915,FlashDash Dark Store 137,QC,Dark_Store,,North,Delhi,LOC1336,A,2023-12-20,,1
+C00916,FlashDash Dark Store 138,QC,Dark_Store,,South,Chennai,LOC1337,A,2023-12-16,,0
+C00917,FlashDash Dark Store 139,QC,Dark_Store,,West,Ahmedabad,LOC1338,,2024-04-11,,1
+C00918,FlashDash Dark Store 140,QC,Dark_Store,,East,Guwahati,LOC1339,A,2023-08-07,,1
+C00919,FlashDash Dark Store 141,QC,Dark_Store,,North,Delhi,LOC1340,A,2023-01-08,,1
+C00920,FlashDash Dark Store 142,QC,Dark_Store,,South,Chennai,LOC1341,A,2023-05-10,,0
+C00921,FlashDash Dark Store 143,QC,Dark_Store,,West,Ahmedabad,LOC1342,B,2023-04-08,,0
+C00922,FlashDash Dark Store 144,QC,Dark_Store,,East,Guwahati,LOC1343,B,2023-08-16,,1
+C00923,FlashDash Dark Store 145,QC,Dark_Store,,North,Delhi,LOC1344,B,2023-03-07,,1
+C00924,FlashDash Dark Store 146,QC,Dark_Store,,South,Chennai,LOC1345,C,2023-02-07,,1
+C00925,FlashDash Dark Store 147,QC,Dark_Store,,West,Ahmedabad,LOC1346,C,2024-04-06,,1
+C00926,FlashDash Dark Store 148,QC,Dark_Store,,East,Guwahati,LOC1347,A,2023-05-18,,0
+C00927,FlashDash Dark Store 149,QC,Dark_Store,,North,Delhi,LOC1348,A,2024-05-10,,1
+C00928,FlashDash Dark Store 150,QC,Dark_Store,,South,Chennai,LOC1349,A,2024-05-09,,0
+C00929,FlashDash Dark Store 151,QC,Dark_Store,,West,Ahmedabad,LOC1350,B,2023-09-07,,1
+C00930,FlashDash Dark Store 152,QC,Dark_Store,,East,Guwahati,LOC1351,B,2023-09-13,,0
+C00931,FlashDash Dark Store 153,QC,Dark_Store,,North,Delhi,LOC1352,A,2024-04-30,,0
+C00932,FlashDash Dark Store 154,QC,Dark_Store,,South,Chennai,LOC1353,C,2023-07-30,,1
+C00933,FlashDash Dark Store 155,QC,Dark_Store,,West,Ahmedabad,LOC1354,A,2024-01-22,,1
+C00934,FlashDash Dark Store 156,QC,Dark_Store,,East,Guwahati,LOC1355,A,2024-04-19,,1
+C00935,FlashDash Dark Store 157,QC,Dark_Store,,North,Delhi,LOC1356,B,2024-01-30,,1
+C00936,FlashDash Dark Store 158,QC,Dark_Store,,South,Chennai,LOC1357,C,2024-01-27,,1
+C00937,FlashDash Dark Store 159,QC,Dark_Store,,West,,LOC1358,C,2024-04-27,,0
+C00938,FlashDash Dark Store 160,QC,Dark_Store,,East,Guwahati,LOC1359,A,2023-12-04,,0
